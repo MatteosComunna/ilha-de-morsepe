@@ -30,9 +30,13 @@ SECRET_KEY = os.environ.get(
 DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = [
-    '127.0.0.1',
-    'localhost',
-    'installations-excluded-financing-renewal.trycloudflare.com',
+    host for host in [
+        *os.environ.get(
+            'DJANGO_ALLOWED_HOSTS',
+            '127.0.0.1,localhost'
+        ).split(','),
+        os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+    ] if host
 ]
 
 
