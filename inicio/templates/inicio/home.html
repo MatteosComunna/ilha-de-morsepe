@@ -1,0 +1,1321 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ilha de Morsépe</title>
+    <link rel="stylesheet" href="{% static 'inicio/style.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">ILHA DE MORSÉPE</div>
+
+        <nav>
+            <a href="#obra">A OBRA</a>
+            <a href="#universo">UNIVERSO</a>
+            <a href="#capitulos">CAPÍTULOS</a>
+            <a href="#arquivos">ARQUIVOS</a>
+            <a href="#galeria">GALERIA</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero" id="inicio">
+            <p class="eyebrow">REGISTRO DE EXPEDIÇÃO — Nº 001</p>
+
+            <h1>ILHA DE<br>MORSÉPE</h1>
+
+            <p class="description">
+                Alguns lugares deveriam permanecer desconhecidos.
+                Algumas histórias nunca deveriam ser encontradas.
+            </p>
+
+            <a href="#obra" class="explore">EXPLORAR A OBRA</a>
+        </section>
+
+
+<section id="obra" class="obra-section">
+
+    <div class="obra-cabecalho">
+
+        <p class="eyebrow">01 — SOBRE O PROJETO</p>
+
+        <h2>
+            UMA HISTÓRIA<br>
+            <span>ALÉM DO</span><br>
+            DESCONHECIDO.
+        </h2>
+
+        <p class="obra-descricao">
+            Ilha de Morsépe é uma obra de horror e investigação
+            que conduz o leitor por uma realidade onde o desconhecido
+            esconde muito mais do que aparenta.
+        </p>
+
+        <div class="obra-assinatura">
+            <span>HORROR INVESTIGATIVO</span>
+            <span>UNIVERSO ORIGINAL</span>
+        </div>
+
+    </div>
+
+    <div class="obra-visual">
+
+        <div class="obra-visual-moldura">
+            <span class="visual-indice">FIG. 001</span>
+
+            <div class="visual-placeholder">
+                <span>ILUSTRAÇÃO</span>
+                <small>IMAGEM DO UNIVERSO DE MORSÉPE</small>
+            </div>
+
+            <span class="visual-legenda">
+                REGISTRO VISUAL — ARQUIVO ORIGINAL
+            </span>
+        </div>
+
+    </div>
+
+    <div class="obra-informacoes">
+
+        <div class="obra-info-intro">
+            <span class="info-numero">01 / 03</span>
+            <h3>UMA NARRATIVA EM REGISTROS</h3>
+            <p>
+                Personagens, lugares, descobertas e acontecimentos
+                compõem uma história construída através de diferentes
+                perspectivas e fragmentos de informação.
+            </p>
+        </div>
+
+        <div class="obra-ficha">
+
+            <div class="ficha-cabecalho">
+                <span>DADOS DA OBRA</span>
+                <span>REG. 001</span>
+            </div>
+
+            <div class="ficha-item">
+                <small>GÊNERO</small>
+                <p>Horror · Investigação</p>
+            </div>
+
+            <div class="ficha-item">
+                <small>FORMATOS</small>
+                <p>Quadrinhos · Literatura ilustrada</p>
+            </div>
+
+            <div class="ficha-item">
+                <small>CONTEÚDO</small>
+                <p>Narrativa · Ilustrações · Arquivos</p>
+            </div>
+
+            <div class="ficha-rodape">
+                ILHA DE MORSÉPE — ACERVO NARRATIVO
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+        
+<section id="universo" class="universo-section">
+
+    <div class="universo-cabecalho">
+        <p class="eyebrow">02 — EXPLORE O UNIVERSO</p>
+
+        <h2>O UNIVERSO<br><span>DE MORSÉPE.</span></h2>
+
+        <p>
+            Um mundo de lugares desconhecidos, figuras enigmáticas
+            e manifestações que desafiam a compreensão.
+        </p>
+    </div>
+
+    <div class="universo-catalogo">
+
+        <article class="universo-card universo-localidades" data-universo="localidades">
+            <div class="universo-card-conteudo">
+                <span>01 — TERRITÓRIO</span>
+                <h3>LOCALIDADES</h3>
+                <p>Conheça os lugares que compõem este universo.</p>
+            </div>
+            <span class="universo-card-indice">EXPLORE →</span>
+        </article>
+
+        <article class="universo-card universo-personagens" data-universo="personagens">
+            <div class="universo-card-conteudo">
+                <span>02 — INDIVÍDUOS</span>
+                <h3>PERSONAGENS</h3>
+                <p>Conheça aqueles que fazem parte desta história.</p>
+            </div>
+            <span class="universo-card-indice">EXPLORE →</span>
+        </article>
+
+        <article class="universo-card universo-entidades" data-universo="entidades">
+            <div class="universo-card-conteudo">
+                <span>03 — OCORRÊNCIAS</span>
+                <h3>ENTIDADES</h3>
+                <p>Descubra as manifestações presentes em Morsépe.</p>
+            </div>
+            <span class="universo-card-indice">EXPLORE →</span>
+        </article>
+
+    </div>
+
+<div id="universo-exploracao" class="universo-exploracao" hidden>
+</div>
+
+</section>
+
+
+
+<section id="capitulos" class="capitulos-section">
+
+    <div class="capitulos-cabecalho">
+        <p class="eyebrow">03 — BIBLIOTECA</p>
+
+        <h2>REGISTROS<br><span>DA NARRATIVA.</span></h2>
+
+        <p>
+            Cada registro revela um fragmento da história.
+            Explore os acontecimentos de Morsépe através
+            de suas diferentes formas de narrativa.
+        </p>
+    </div>
+
+    <div class="biblioteca-navegacao">
+
+        <div class="biblioteca-status">
+            <span class="status-indicador"></span>
+            ACERVO DE PUBLICAÇÕES
+        </div>
+
+        <div class="biblioteca-formatos">
+            <button class="formato-ativo" data-formato="quadrinhos" type="button">
+                QUADRINHOS
+            </button>
+
+            <button data-formato="literatura" type="button">
+                LITERATURA
+            </button>
+        </div>
+
+    </div>
+
+    <div class="biblioteca-conteudo">
+
+        <div class="biblioteca-categoria" id="categoria-quadrinhos">
+            <div class="biblioteca-vazia">
+                <span class="vazia-indice">ACERVO / 001</span>
+
+                <div class="vazia-mensagem">
+                    <span class="vazia-simbolo">+</span>
+                    <h3>NENHUMA PUBLICAÇÃO DISPONÍVEL</h3>
+                    <p>
+                        Os registros em quadrinhos serão
+                        disponibilizados aqui futuramente.
+                    </p>
+                </div>
+
+                <span class="vazia-rodape">
+                    ILHA DE MORSÉPE — ACERVO VISUAL
+                </span>
+            </div>
+        </div>
+
+        
+<div class="biblioteca-categoria" id="categoria-literatura" hidden>
+
+    <div class="biblioteca-lista-cabecalho">
+        <span>LITERATURA</span>
+        <span>08 REGISTROS</span>
+    </div>
+
+    <div class="biblioteca-lista" id="lista-literatura">
+
+    <article class="capitulo-card" data-capitulo="1">
+        <span class="capitulo-numero">01</span>
+        <div class="capitulo-informacoes">
+            <small>CAPÍTULO 01</small>
+            <h3>A Chegada</h3>
+            <p>Toda jornada começa com uma escolha. Nem todas permitem um retorno.</p>
+        </div>
+        <span class="capitulo-acessar">LER REGISTRO →</span>
+    </article>
+
+    <article class="capitulo-card" data-capitulo="2">
+        <span class="capitulo-numero">02</span>
+        <div class="capitulo-informacoes">
+            <small>CAPÍTULO 02</small>
+            <h3>O Encontro com o Desconhecido</h3>
+            <p>Há coisas que não deveriam ser encontradas. Muito menos compreendidas.</p>
+        </div>
+        <span class="capitulo-acessar">LER REGISTRO →</span>
+    </article>
+
+    <article class="capitulo-card" data-capitulo="3">
+        <span class="capitulo-numero">03</span>
+        <div class="capitulo-informacoes">
+            <small>CAPÍTULO 03</small>
+            <h3>A Floresta</h3>
+            <p>Algumas trilhas levam a lugares que não deveriam existir.</p>
+        </div>
+        <span class="capitulo-acessar">LER REGISTRO →</span>
+    </article>
+
+    <article class="capitulo-card" data-capitulo="4">
+        <span class="capitulo-numero">04</span>
+        <div class="capitulo-informacoes">
+            <small>CAPÍTULO 04</small>
+            <h3>O Poder que Ofusca a Sanidade</h3>
+            <p>Todo poder tem um preço. Nem todos estão preparados para pagá-lo.</p>
+        </div>
+        <span class="capitulo-acessar">LER REGISTRO →</span>
+    </article>
+
+    <article class="capitulo-card" data-capitulo="5">
+        <span class="capitulo-numero">05</span>
+        <div class="capitulo-informacoes">
+            <small>CAPÍTULO 05</small>
+            <h3>Redenção</h3>
+            <p>Às vezes, sobreviver exige enfrentar aquilo que mais tememos.</p>
+        </div>
+        <span class="capitulo-acessar">LER REGISTRO →</span>
+    </article>
+
+    <article class="capitulo-card" data-capitulo="6">
+        <span class="capitulo-numero">06</span>
+        <div class="capitulo-informacoes">
+            <small>CAPÍTULO 06</small>
+            <h3>Entre Sombras e Reflexos</h3>
+            <p>Nem tudo que parece familiar realmente pertence a você.</p>
+        </div>
+        <span class="capitulo-acessar">LER REGISTRO →</span>
+    </article>
+
+    <article class="capitulo-card" data-capitulo="7">
+        <span class="capitulo-numero">07</span>
+        <div class="capitulo-informacoes">
+            <small>CAPÍTULO 07</small>
+            <h3>Eles te Observam</h3>
+            <p>Há olhares que você sente, mesmo quando não consegue encontrá-los.</p>
+        </div>
+        <span class="capitulo-acessar">LER REGISTRO →</span>
+    </article>
+
+    <article class="capitulo-card" data-capitulo="8">
+        <span class="capitulo-numero">08</span>
+        <div class="capitulo-informacoes">
+            <small>CAPÍTULO 08</small>
+            <h3>Minha menininha…</h3>
+            <p>Algumas histórias escondem horrores por trás de portas aparentemente comuns.</p>
+        </div>
+        <span class="capitulo-acessar">LER REGISTRO →</span>
+    </article>
+
+    </div>
+
+</div>
+
+    </div>
+
+
+<div class="leitor-capitulo" id="leitor-capitulo" hidden>
+
+    <div class="leitor-cabecalho">
+        <button type="button" id="voltar-biblioteca">
+            ← VOLTAR À BIBLIOTECA
+        </button>
+
+        <span>ILHA DE MORSÉPE — REGISTRO LITERÁRIO</span>
+    </div>
+
+    <div class="leitor-conteudo">
+
+        <span class="leitor-numero" id="leitor-numero">
+            CAPÍTULO 01
+        </span>
+
+        <span class="leitor-progresso" id="leitor-progresso">
+            01 / 08
+        </span>
+
+        <div class="leitor-barra">
+           <div class="leitor-barra-progresso" id="leitor-barra-progresso"></div>
+        </div>
+
+        <h2 id="leitor-titulo">A Chegada</h2>
+
+        <div class="leitor-divisor"></div>
+
+        <article class="leitor-texto" id="leitor-texto">
+            <p>O conteúdo do capítulo será apresentado aqui.</p>
+        </article>
+
+    </div>
+
+    <div class="leitor-navegacao">
+        <button type="button" id="capitulo-anterior">
+            ← ANTERIOR
+        </button>
+
+        <button type="button" id="proximo-capitulo">
+            PRÓXIMO →
+        </button>
+    </div>
+
+</div>
+
+</section>
+
+
+<section id="arquivos" class="arquivos-section">
+
+    <div class="arquivos-cabecalho">
+        <p class="eyebrow">04 — CENTRO DE DOCUMENTAÇÃO</p>
+
+        <h2>ARQUIVOS<br><span>DA INVESTIGAÇÃO.</span></h2>
+
+        <p>
+            Registros recuperados, documentos e materiais
+            relacionados às expedições realizadas na ilha.
+        </p>
+    </div>
+
+    <div class="arquivos-categorias">
+
+        <button class="arquivo-categoria ativo" data-categoria="relatorios">
+            RELATÓRIOS
+        </button>
+
+        <button class="arquivo-categoria" data-categoria="documentos">
+            DOCUMENTOS
+        </button>
+
+        <button class="arquivo-categoria" data-categoria="registros">
+            REGISTROS
+        </button>
+
+        <button class="arquivo-categoria" data-categoria="classificados">
+            CLASSIFICADOS
+        </button>
+
+    </div>
+
+    <div class="arquivos-conteudo" id="arquivos-conteudo">
+      </div>
+
+</section>
+
+<section id="galeria" class="galeria-section">
+
+    <div class="galeria-cabecalho">
+        <p class="eyebrow">05 — ACERVO VISUAL</p>
+
+        <h2>GALERIA<br><span>DE MORSÉPE.</span></h2>
+
+        <p>
+            Um registro visual dos lugares, personagens
+            e acontecimentos que compõem o universo da ilha.
+        </p>
+    </div>
+
+    <div class="galeria-categorias">
+
+        <button class="galeria-categoria ativo" data-categoria="ilustracoes">
+            ILUSTRAÇÕES
+        </button>
+
+        <button class="galeria-categoria" data-categoria="personagens">
+            PERSONAGENS
+        </button>
+
+        <button class="galeria-categoria" data-categoria="criaturas">
+            CRIATURAS
+        </button>
+
+        <button class="galeria-categoria" data-categoria="cenarios">
+            CENÁRIOS
+        </button>
+
+    </div>
+
+    <div class="galeria-conteudo" id="galeria-conteudo">
+
+    </div>
+
+<div class="galeria-visualizador" id="galeria-visualizador" hidden>
+
+    <button id="fechar-visualizador"
+        style="position:absolute; top:25px; right:40px; width:auto; height:auto; padding:0 10px; background:transparent; border:none; color:white; font-size:40px; cursor:pointer;">
+        ×
+    </button>
+    <button id="imagem-anterior" class="navegacao-galeria">‹</button>
+    <button id="imagem-proxima" class="navegacao-galeria">›</button>
+
+    <img id="imagem-ampliada" src="#" alt="">
+
+    <span id="contador-imagem">01 / 02</span>
+
+<div class="galeria-legenda">
+    <span id="legenda-registro">REGISTRO 001</span>
+    <h3 id="legenda-titulo">Título da ilustração</h3>
+    <p id="legenda-descricao">Descrição da ilustração.</p>
+</div>
+
+</div>
+
+</section>
+
+
+    </main>
+
+<script type="module">
+import capitulo01 from "/static/inicio/capitulos/capitulo-01.js";
+import capitulo02 from "/static/inicio/capitulos/capitulo-02.js";
+import capitulo03 from "/static/inicio/capitulos/capitulo-03.js";
+import capitulo04 from "/static/inicio/capitulos/capitulo-04.js";
+import capitulo05 from "/static/inicio/capitulos/capitulo-05.js";
+import capitulo06 from "/static/inicio/capitulos/capitulo-06.js";
+import capitulo07 from "/static/inicio/capitulos/capitulo-07.js";
+import capitulo08 from "/static/inicio/capitulos/capitulo-08.js";
+document.addEventListener("DOMContentLoaded", function () {
+
+    // NAVEGAÇÃO DA BIBLIOTECA
+
+    const botoes = document.querySelectorAll(".biblioteca-formatos button");
+
+    const categorias = {
+        quadrinhos: document.getElementById("categoria-quadrinhos"),
+        literatura: document.getElementById("categoria-literatura")
+    };
+
+    botoes.forEach(botao => {
+        botao.addEventListener("click", function () {
+            const formato = this.dataset.formato;
+
+            Object.values(categorias).forEach(categoria => {
+                categoria.hidden = true;
+            });
+
+            categorias[formato].hidden = false;
+
+            botoes.forEach(item => {
+                item.classList.remove("formato-ativo");
+            });
+
+            this.classList.add("formato-ativo");
+        });
+    });
+
+    // LEITOR DE CAPÍTULOS
+
+    const bibliotecaNav = document.querySelector(".biblioteca-navegacao");
+    const bibliotecaConteudo = document.querySelector(".biblioteca-conteudo");
+    const leitor = document.getElementById("leitor-capitulo");
+
+    const numero = document.getElementById("leitor-numero");
+    const titulo = document.getElementById("leitor-titulo");
+    const texto = document.getElementById("leitor-texto");
+
+    const botaoVoltar = document.getElementById("voltar-biblioteca");
+    const botaoAnterior = document.getElementById("capitulo-anterior");
+    const botaoProximo = document.getElementById("proximo-capitulo");
+
+    const cards = document.querySelectorAll(".capitulo-card");
+
+    let capituloAtual = 0;
+
+    const capitulos = Array.from(cards).map((card, index) => ({
+        numero: index + 1,
+        titulo: card.querySelector("h3").textContent.trim()
+    }));
+
+const textosCapitulos = {
+    0: capitulo01,
+    1: capitulo02,
+    2: capitulo03,
+    3: capitulo04,
+    4: capitulo05,
+    5: capitulo06,
+    6: capitulo07,
+    7: capitulo08
+};
+
+    function abrirCapitulo(indice) {
+        capituloAtual = indice;
+
+        const capitulo = capitulos[indice];
+
+        numero.textContent = "CAPÍTULO " + String(capitulo.numero).padStart(2, "0");
+        document.getElementById("leitor-progresso").textContent =
+            String(indice + 1).padStart(2, "0") + " / " +
+            String(capitulos.length).padStart(2, "0");
+        document.getElementById("leitor-barra-progresso").style.width =
+            ((indice + 1) / capitulos.length) * 100 + "%";
+        titulo.textContent = capitulo.titulo;
+
+        texto.innerHTML = textosCapitulos[indice] || "<p>Este capítulo ainda não está disponível.</p>";
+
+        bibliotecaNav.hidden = true;
+        bibliotecaConteudo.hidden = true;
+        leitor.hidden = false;
+
+        botaoAnterior.disabled = indice === 0;
+        botaoProximo.disabled = indice === capitulos.length - 1;
+
+        window.scrollTo({
+            top: document.getElementById("capitulos").offsetTop,
+            behavior: "smooth"
+        });
+    }
+
+    cards.forEach((card, indice) => {
+        card.addEventListener("click", function () {
+            abrirCapitulo(indice);
+        });
+    });
+
+       botaoVoltar.addEventListener("click", function () {
+        leitor.hidden = true;
+        bibliotecaNav.hidden = false;
+        bibliotecaConteudo.hidden = false;
+    });
+
+    botaoAnterior.addEventListener("click", function () {
+        if (capituloAtual > 0) {
+            abrirCapitulo(capituloAtual - 1);
+        }
+    });
+
+    botaoProximo.addEventListener("click", function () {
+        if (capituloAtual < capitulos.length - 1) {
+            abrirCapitulo(capituloAtual + 1);
+        }
+    });
+
+    const botoesArquivo = document.querySelectorAll(".arquivo-categoria");
+    const conteudoArquivos = document.getElementById("arquivos-conteudo");
+
+    const mensagensArquivos = {
+        relatorios: {
+            conteudo: `
+<div class="arquivos-lista">
+
+    <div class="arquivo-card">
+
+        <div class="arquivo-card-topo">
+            <span>RELATÓRIO • MODELO</span>
+            <span class="arquivo-status">DISPONÍVEL</span>
+        </div>
+
+        <h3>Registro de expedição</h3>
+
+        <p>
+            Modelo de documentação para relatórios
+            de expedições realizadas na ilha.
+        </p>
+
+        <div class="arquivo-metadados">
+            <div>
+                <span>IDENTIFICAÇÃO</span>
+                <p>MODELO-001</p>
+            </div>
+            <div>
+                <span>DATA</span>
+                <p>NÃO DEFINIDA</p>
+            </div>
+            <div>
+                <span>CLASSIFICAÇÃO</span>
+                <p>PÚBLICA</p>
+            </div>
+        </div>
+
+        <button type="button" class="arquivo-abrir"
+            data-arquivo="modelo-expedicao">
+            ABRIR DOCUMENTO →
+        </button>
+
+    </div>
+
+    <div class="arquivo-card">
+
+        <div class="arquivo-card-topo">
+            <span>RELATÓRIO • MODELO</span>
+            <span class="arquivo-status">DISPONÍVEL</span>
+        </div>
+
+        <h3>Ficha de observação</h3>
+
+        <p>
+            Modelo de registro para observações
+            realizadas durante uma investigação.
+        </p>
+
+        <div class="arquivo-metadados">
+            <div>
+                <span>IDENTIFICAÇÃO</span>
+                <p>MODELO-002</p>
+            </div>
+            <div>
+                <span>DATA</span>
+                <p>NÃO DEFINIDA</p>
+            </div>
+            <div>
+                <span>CLASSIFICAÇÃO</span>
+                <p>PÚBLICA</p>
+            </div>
+        </div>
+
+        <button type="button" class="arquivo-abrir"
+            data-arquivo="modelo-observacao">
+            ABRIR DOCUMENTO →
+        </button>
+
+    </div>
+
+</div>
+            `
+        },
+
+documentos: {
+    conteudo: `
+        <div class="arquivos-lista">
+
+            <div class="arquivo-card">
+                <div class="arquivo-card-topo">
+                    <span>DOCUMENTO • MODELO</span>
+                    <span class="arquivo-status">DISPONÍVEL</span>
+                </div>
+
+                <h3>Ficha de identificação</h3>
+
+                <p>
+                    Modelo de registro para identificação
+                    de pessoas envolvidas nas expedições.
+                </p>
+
+                <div class="arquivo-metadados">
+                    <div>
+                        <span>IDENTIFICAÇÃO</span>
+                        <p>DOC-001</p>
+                    </div>
+                    <div>
+                        <span>DATA</span>
+                        <p>NÃO DEFINIDA</p>
+                    </div>
+                    <div>
+                        <span>CLASSIFICAÇÃO</span>
+                        <p>PÚBLICA</p>
+                    </div>
+                </div>
+
+                <button type="button" class="arquivo-abrir" data-arquivo="ficha-identificacao">
+                    ABRIR DOCUMENTO →
+                </button>
+            </div>
+
+            <div class="arquivo-card">
+                <div class="arquivo-card-topo">
+                    <span>DOCUMENTO • MODELO</span>
+                    <span class="arquivo-status">DISPONÍVEL</span>
+                </div>
+
+                <h3>Termo de autorização</h3>
+
+                <p>
+                    Modelo de autorização para participação
+                    em expedições e atividades de investigação.
+                </p>
+
+                <div class="arquivo-metadados">
+                    <div>
+                        <span>IDENTIFICAÇÃO</span>
+                        <p>DOC-002</p>
+                    </div>
+                    <div>
+                        <span>DATA</span>
+                        <p>NÃO DEFINIDA</p>
+                    </div>
+                    <div>
+                        <span>CLASSIFICAÇÃO</span>
+                        <p>PÚBLICA</p>
+                    </div>
+                </div>
+
+                <button type="button" class="arquivo-abrir" data-arquivo="termo-autorizacao">
+                    ABRIR DOCUMENTO →
+                </button>
+            </div>
+
+        </div>
+    `
+},
+
+
+registros: {
+    conteudo: `
+        <div class="arquivos-lista">
+
+            <div class="arquivo-card">
+                <div class="arquivo-card-topo">
+                    <span>REGISTRO • MODELO</span>
+                    <span class="arquivo-status">DISPONÍVEL</span>
+                </div>
+
+                <h3>Transcrição de áudio</h3>
+
+                <p>
+                    Modelo de transcrição para gravações
+                    recuperadas durante as investigações.
+                </p>
+
+                <div class="arquivo-metadados">
+                    <div>
+                        <span>IDENTIFICAÇÃO</span>
+                        <p>REG-001</p>
+                    </div>
+                    <div>
+                        <span>DATA</span>
+                        <p>NÃO DEFINIDA</p>
+                    </div>
+                    <div>
+                        <span>CLASSIFICAÇÃO</span>
+                        <p>PÚBLICA</p>
+                    </div>
+                </div>
+
+                <button type="button" class="arquivo-abrir" data-arquivo="transcricao-audio">
+                    ABRIR DOCUMENTO →
+                </button>
+            </div>
+
+            <div class="arquivo-card">
+                <div class="arquivo-card-topo">
+                    <span>REGISTRO • MODELO</span>
+                    <span class="arquivo-status">DISPONÍVEL</span>
+                </div>
+
+                <h3>Registro audiovisual</h3>
+
+                <p>
+                    Modelo de catalogação para materiais
+                    em vídeo recuperados durante expedições.
+                </p>
+
+                <div class="arquivo-metadados">
+                    <div>
+                        <span>IDENTIFICAÇÃO</span>
+                        <p>REG-002</p>
+                    </div>
+                    <div>
+                        <span>DATA</span>
+                        <p>NÃO DEFINIDA</p>
+                    </div>
+                    <div>
+                        <span>CLASSIFICAÇÃO</span>
+                        <p>PÚBLICA</p>
+                    </div>
+                </div>
+
+                <button type="button" class="arquivo-abrir" data-arquivo="registro-audiovisual">
+                    ABRIR DOCUMENTO →
+                </button>
+            </div>
+
+        </div>
+    `
+},
+
+
+classificados: {
+    conteudo: `
+        <div class="arquivos-lista">
+
+            <div class="arquivo-card">
+                <div class="arquivo-card-topo">
+                    <span>ARQUIVO • RESTRITO</span>
+                    <span class="arquivo-status">RESTRITO</span>
+                </div>
+
+                <h3>Arquivo confidencial</h3>
+
+                <p>
+                    Documento contendo informações
+                    protegidas por classificação de acesso.
+                </p>
+
+                <div class="arquivo-metadados">
+                    <div>
+                        <span>IDENTIFICAÇÃO</span>
+                        <p>CLS-001</p>
+                    </div>
+                    <div>
+                        <span>DATA</span>
+                        <p>NÃO DEFINIDA</p>
+                    </div>
+                    <div>
+                        <span>CLASSIFICAÇÃO</span>
+                        <p>RESTRITA</p>
+                    </div>
+                </div>
+
+                <button type="button" class="arquivo-abrir" data-arquivo="arquivo-confidencial">
+                    ABRIR DOCUMENTO →
+                </button>
+            </div>
+
+            <div class="arquivo-card">
+                <div class="arquivo-card-topo">
+                    <span>RELATÓRIO • RESTRITO</span>
+                    <span class="arquivo-status">RESTRITO</span>
+                </div>
+
+                <h3>Relatório de incidente</h3>
+
+                <p>
+                    Registro de ocorrência com informações
+                    limitadas a pessoal autorizado.
+                </p>
+
+                <div class="arquivo-metadados">
+                    <div>
+                        <span>IDENTIFICAÇÃO</span>
+                        <p>CLS-002</p>
+                    </div>
+                    <div>
+                        <span>DATA</span>
+                        <p>NÃO DEFINIDA</p>
+                    </div>
+                    <div>
+                        <span>CLASSIFICAÇÃO</span>
+                        <p>RESTRITA</p>
+                    </div>
+                </div>
+
+                <button type="button" class="arquivo-abrir" data-arquivo="relatorio-incidente">
+                    ABRIR DOCUMENTO →
+                </button>
+            </div>
+
+        </div>
+    `
+}
+
+    };
+
+    botoesArquivo.forEach((botao) => {
+        botao.addEventListener("click", function () {
+            const categoria = this.dataset.categoria;
+            const arquivo = mensagensArquivos[categoria];
+
+            botoesArquivo.forEach((outroBotao) => {
+                outroBotao.classList.remove("ativo");
+            });
+
+    const documentosArquivos = {
+        "modelo-expedicao": {
+            titulo: "Registro de expedição",
+            identificacao: "MODELO-001",
+            classificacao: "PÚBLICA",
+            descricao: "Este é um modelo demonstrativo de documento destinado ao registro de expedições realizadas na Ilha de Morsépe."
+        },
+
+        "modelo-observacao": {
+            titulo: "Ficha de observação",
+            identificacao: "MODELO-002",
+            classificacao: "PÚBLICA",
+            descricao: "Este é um modelo demonstrativo de ficha para registrar observações realizadas durante uma investigação."
+        },
+    "ficha-identificacao": {
+        titulo: "Ficha de identificação",
+        identificacao: "DOC-001",
+        classificacao: "PÚBLICA",
+        descricao: "Este documento reúne os dados de identificação de pessoas envolvidas nas expedições, permitindo registrar informações essenciais de cada participante."
+    },
+
+    "termo-autorizacao": {
+        titulo: "Termo de autorização",
+        identificacao: "DOC-002",
+        classificacao: "PÚBLICA",
+        descricao: "Este documento formaliza a autorização para participação em expedições e atividades de investigação relacionadas à Ilha de Morsépe."
+    },
+
+
+    "transcricao-audio": {
+        titulo: "Transcrição de áudio",
+        identificacao: "REG-001",
+        classificacao: "PÚBLICA",
+        descricao: "Modelo de transcrição destinado ao registro textual de gravações recuperadas durante investigações, preservando falas, ruídos e observações relevantes."
+    },
+
+    "registro-audiovisual": {
+        titulo: "Registro audiovisual",
+        identificacao: "REG-002",
+        classificacao: "PÚBLICA",
+        descricao: "Modelo de catalogação para materiais audiovisuais recuperados durante expedições, incluindo identificação, origem e observações sobre o conteúdo."
+    },
+
+
+    "arquivo-confidencial": {
+        titulo: "Arquivo confidencial",
+        identificacao: "CLS-001",
+        classificacao: "RESTRITA",
+        descricao: "ACESSO RESTRITO. Este documento contém informações protegidas. Partes de seu conteúdo foram ocultadas por determinação da administração responsável pelos arquivos."
+    },
+
+    "relatorio-incidente": {
+        titulo: "Relatório de incidente",
+        identificacao: "CLS-002",
+        classificacao: "RESTRITA",
+        descricao: "ACESSO RESTRITO. Registro de uma ocorrência durante atividade de investigação. A consulta integral deste relatório não está autorizada para pessoal sem credencial adequada."
+    }
+
+    };
+
+    conteudoArquivos.addEventListener("click", function (event) {
+
+        const botaoAbrir = event.target.closest(".arquivo-abrir");
+
+        if (botaoAbrir) {
+
+            const categoriaAtiva = document.querySelector(".arquivo-categoria.ativo").dataset.categoria;
+            const conteudoAnterior = mensagensArquivos[categoriaAtiva].conteudo;
+
+            const documento = documentosArquivos[botaoAbrir.dataset.arquivo];
+
+            if (!documento) return;
+
+            conteudoArquivos.innerHTML = `
+                <div class="arquivo-leitura">
+
+                    <span>DOCUMENTAÇÃO • MODELO</span>
+
+                    <h2>${documento.titulo}</h2>
+
+                    <p>IDENTIFICAÇÃO: ${documento.identificacao}</p>
+                    <p>CLASSIFICAÇÃO: ${documento.classificacao}</p>
+
+                    <div class="arquivo-divisor"></div>
+
+                    <p>${documento.descricao}</p>
+
+                    <button type="button" class="arquivo-voltar">
+                        ← VOLTAR AOS ARQUIVOS
+                    </button>
+
+                </div>
+            `;
+
+            conteudoArquivos.querySelector(".arquivo-voltar")
+                .addEventListener("click", function () {
+                    conteudoArquivos.innerHTML = conteudoAnterior;
+                });
+        }
+    });
+
+            this.classList.add("ativo");
+
+            conteudoArquivos.innerHTML = arquivo.conteudo;
+        });
+    });
+
+conteudoArquivos.innerHTML = mensagensArquivos.relatorios.conteudo;
+
+const botoesGaleria = document.querySelectorAll(".galeria-categoria");
+const conteudoGaleria = document.getElementById("galeria-conteudo");
+
+const mensagensGaleria = {
+ilustracoes: `
+    <div class="galeria-lista" style="display: flex; flex-direction: row; justify-content: flex-start; align-items: flex-start; gap: 15px;">
+
+        <div class="galeria-item">
+           <img src="/static/inicio/galeria/ilustracao-01.jpg"
+     alt="Ilustração de Ilha de Morsépe"
+     data-registro="REGISTRO 001"
+     data-titulo="Ilustração 01"
+     data-descricao="Primeiro registro visual do acervo de Morsépe."
+     style="height: 240px; object-fit: cover;">
+        </div>
+
+        <div class="galeria-item">
+           <img src="/static/inicio/galeria/ilustracao-02.jpg"
+     alt="Ilustração de Ilha de Morsépe"
+     data-registro="REGISTRO 002"
+     data-titulo="Ilustração 02"
+     data-descricao="Segundo registro visual do acervo de Morsépe."
+     style="height: 240px; object-fit: cover;">
+        </div>
+
+    </div>
+`,
+
+    personagens: `
+        <div class="galeria-vazio">
+            <span>ACERVO EM PREPARAÇÃO</span>
+            <p>Os registros visuais dos personagens serão disponibilizados aqui.</p>
+        </div>
+    `,
+
+    criaturas: `
+        <div class="galeria-vazio">
+            <span>ACERVO EM PREPARAÇÃO</span>
+            <p>Os registros das criaturas da ilha serão disponibilizados aqui.</p>
+        </div>
+    `,
+
+    cenarios: `
+        <div class="galeria-vazio">
+            <span>ACERVO EM PREPARAÇÃO</span>
+            <p>Os registros dos cenários da ilha serão disponibilizados aqui.</p>
+        </div>
+    `
+};
+
+botoesGaleria.forEach((botao) => {
+    botao.addEventListener("click", function () {
+        const categoria = this.dataset.categoria;
+
+        botoesGaleria.forEach((outroBotao) => {
+            outroBotao.classList.remove("ativo");
+        });
+
+        this.classList.add("ativo");
+
+        conteudoGaleria.innerHTML = mensagensGaleria[categoria];
+    });
+});
+
+conteudoGaleria.innerHTML = mensagensGaleria.ilustracoes;
+
+const visualizador = document.getElementById("galeria-visualizador");
+const imagemAmpliada = document.getElementById("imagem-ampliada");
+const fecharVisualizador = document.getElementById("fechar-visualizador");
+const imagemAnterior = document.getElementById("imagem-anterior");
+const imagemProxima = document.getElementById("imagem-proxima");
+
+let indiceImagemAtual = 0;
+
+imagemAnterior.addEventListener("click", function () {
+    trocarImagem(-1);
+});
+
+imagemProxima.addEventListener("click", function () {
+    trocarImagem(1);
+});
+
+function trocarImagem(direcao) {
+    const imagens = conteudoGaleria.querySelectorAll(".galeria-item img");
+
+    indiceImagemAtual += direcao;
+
+    if (indiceImagemAtual >= imagens.length) {
+        indiceImagemAtual = 0;
+    }
+
+    if (indiceImagemAtual < 0) {
+        indiceImagemAtual = imagens.length - 1;
+    }
+
+    const imagem = imagens[indiceImagemAtual];
+
+    imagemAmpliada.src = imagem.src;
+    imagemAmpliada.alt = imagem.alt;
+
+    document.getElementById("legenda-registro").textContent = imagem.dataset.registro;
+    document.getElementById("legenda-titulo").textContent = imagem.dataset.titulo;
+    document.getElementById("legenda-descricao").textContent = imagem.dataset.descricao;
+
+    document.getElementById("contador-imagem").textContent =
+        String(indiceImagemAtual + 1).padStart(2, "0") + " / " +
+        String(imagens.length).padStart(2, "0");
+}
+
+conteudoGaleria.addEventListener("click", function (event) {
+    const imagem = event.target.closest(".galeria-item img");
+
+    if (imagem) {
+        imagemAmpliada.src = imagem.src;
+        imagemAmpliada.alt = imagem.alt;
+        document.getElementById("legenda-registro").textContent =
+    imagem.dataset.registro;
+
+document.getElementById("legenda-titulo").textContent =
+    imagem.dataset.titulo;
+
+document.getElementById("legenda-descricao").textContent =
+    imagem.dataset.descricao;
+        const imagens = conteudoGaleria.querySelectorAll(".galeria-item img");
+const indice = Array.from(imagens).indexOf(imagem);
+indiceImagemAtual = indice;
+
+document.getElementById("contador-imagem").textContent =
+    String(indice + 1).padStart(2, "0") + " / " +
+    String(imagens.length).padStart(2, "0");
+        visualizador.hidden = false;
+        visualizador.classList.add("ativo");
+    }
+});
+
+function fecharGaleria() {
+    visualizador.classList.remove("ativo");
+
+    setTimeout(function () {
+        visualizador.hidden = true;
+        imagemAmpliada.src = "";
+    }, 300);
+}
+
+fecharVisualizador.addEventListener("click", fecharGaleria);
+
+visualizador.addEventListener("click", function (event) {
+    if (event.target === visualizador) {
+        fecharGaleria();
+    }
+});
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !visualizador.hidden) {
+        fecharGaleria();
+    }
+});
+
+});
+
+const cardsUniverso = document.querySelectorAll(".universo-card");
+const exploracaoUniverso = document.getElementById("universo-exploracao");
+
+const catalogosUniverso = {
+    localidades: {
+        titulo: "LOCALIDADES",
+        descricao: "Registros territoriais recuperados durante as expedições.",
+        registros: [
+            {
+               nome: "Vermênia",
+               status: "INVESTIGADO",
+               tipo: "disponivel",
+               descricao: "Vermênia é o maior e mais rico reino de Morsépe. Seu território abriga uma extensa variedade de estabelecimentos comerciais, mercados e centros de negociação, tornando-o um dos principais pontos de circulação de mercadorias e recursos da região. A abundância de riquezas e a atividade comercial fazem de Vermênia um território de grande importância para a economia do reino."
+            },
+            {
+                nome: "Hospedaria / Pub da Lívia",
+                status: "INVESTIGADO",
+                tipo: "disponivel",
+descricao: "Localizada no reino de Vermênia, a Hospedaria / Pub da Lívia é um estabelecimento que combina hospedagem e comércio, servindo como ponto de encontro para viajantes e visitantes. Sob os cuidados de Lívia, o local também funciona como um ponto de referência para aqueles que passam pela região. A hospedaria foi um dos primeiros lugares onde Larry Kirino encontrou abrigo após chegar à ilha, tornando-se um dos primeiros pontos de contato do protagonista com os habitantes de Morsépe."
+            },
+            {
+                nome: "Vila Pelicanos",
+                status: "INVESTIGADO",
+                tipo: "disponivel",
+descricao: "Vila Pelicanos é um pequeno povoado de Morsépe, caracterizado por suas ruas silenciosas, baixa população e habitantes pouco receptivos a visitantes. Apesar de sua aparente simplicidade, o local tornou-se alvo de uma investigação após relatos de uma matança descontrolada entre seus habitantes. Alguns dias após sua chegada à ilha e os primeiros acontecimentos estranhos que presenciou, Larry Kirino foi designado por Dona Lívia para integrar uma missão de investigação na vila. O objetivo é descobrir a origem dos ataques e identificar o que está provocando a sequência de mortes."
+            },
+            {
+                nome: "Hospedaria da Martha",
+                status: "ACESSO RESTRITO",
+                tipo: "restrito"
+            }
+        ]
+    },
+
+    personagens: {
+        titulo: "PERSONAGENS",
+        descricao: "Indivíduos identificados nos registros da investigação.",
+        registros: []
+    },
+
+    entidades: {
+        titulo: "ENTIDADES",
+        descricao: "Manifestações e ocorrências registradas em Morsépe.",
+        registros: []
+    }
+};
+
+cardsUniverso.forEach((card) => {
+    card.addEventListener("click", function () {
+        const categoria = this.dataset.universo;
+        const catalogo = catalogosUniverso[categoria];
+
+    exploracaoUniverso.innerHTML = `
+    <button class="universo-voltar" id="universo-voltar">
+        ← VOLTAR AO UNIVERSO
+    </button>
+
+    <div class="universo-exploracao-cabecalho">
+        <span>ARQUIVO DE INVESTIGAÇÃO</span>
+        <h3>${catalogo.titulo}</h3>
+        <p>${catalogo.descricao}</p>
+    </div>
+
+    <div class="universo-registros" style="display: grid; grid-template-columns: 1fr;">
+        ${
+            catalogo.registros.length > 0
+            ? catalogo.registros.map(registro => `
+                <article class="universo-registro universo-registro-${registro.tipo}">
+                <div class="universo-registro-imagem">
+    <span>REGISTRO VISUAL PENDENTE</span>
+</div>
+                    <span class="universo-registro-status">
+                        ${registro.status}
+                    </span>
+
+                    <h4>${registro.nome}</h4>
+
+<p>
+    ${
+        registro.descricao ||
+        (
+            registro.tipo === "restrito"
+            ? "Este registro encontra-se sob classificação. Assine para obter acesso antecipado a novas investigações."
+            : "Registro disponível para consulta."
+        )
+    }
+</p>
+
+                    ${
+                        registro.tipo === "restrito"
+                        ? '<span class="universo-registro-bloqueado">ACESSO EXCLUSIVO</span>'
+                        : '<span class="universo-registro-disponivel">REGISTRO DISPONÍVEL →</span>'
+                    }
+                </article>
+            `).join("")
+            : `
+                <div class="universo-registros-vazio">
+                    <span>REGISTROS NÃO DISPONÍVEIS</span>
+                    <p>Novas informações serão adicionadas ao arquivo em futuras investigações.</p>
+                </div>
+            `
+        }
+    </div>
+`;
+        exploracaoUniverso.hidden = false;
+        exploracaoUniverso.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+document.getElementById("universo-voltar").addEventListener("click", function () {
+    exploracaoUniverso.hidden = true;
+
+    const posicao = document.querySelector(".universo-catalogo")
+        .getBoundingClientRect().top + window.scrollY - 180;
+
+    window.scrollTo({
+        top: posicao,
+        behavior: "smooth"
+    });
+});
+
+    });
+});
+
+</script>
+
+</body>
+</html>
+
