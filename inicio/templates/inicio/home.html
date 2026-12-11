@@ -20,6 +20,7 @@
             <a href="#capitulos">CAPÍTULOS</a>
             <a href="#arquivos">ARQUIVOS</a>
             <a href="#galeria">GALERIA</a>
+            <a href="/contas/">ÁREA DO LEITOR</a>
         </nav>
     </header>
 
@@ -140,34 +141,16 @@
     </div>
 
     <div class="universo-catalogo">
-
-        <article class="universo-card universo-localidades" data-universo="localidades">
+        {% for categoria in categorias_universo %}
+        <article class="universo-card universo-{{ categoria.slug }}" data-universo="{{ categoria.slug }}">
             <div class="universo-card-conteudo">
-                <span>01 — TERRITÓRIO</span>
-                <h3>LOCALIDADES</h3>
-                <p>Conheça os lugares que compõem este universo.</p>
+                <span>{{ categoria.subtitulo_indice }}</span>
+                <h3>{{ categoria.titulo|upper }}</h3>
+                <p>{{ categoria.texto_apresentacao }}</p>
             </div>
-            <span class="universo-card-indice">EXPLORE →</span>
+            <span class="universo-card-indice">EXPLORE &rarr;</span>
         </article>
-
-        <article class="universo-card universo-personagens" data-universo="personagens">
-            <div class="universo-card-conteudo">
-                <span>02 — INDIVÍDUOS</span>
-                <h3>PERSONAGENS</h3>
-                <p>Conheça aqueles que fazem parte desta história.</p>
-            </div>
-            <span class="universo-card-indice">EXPLORE →</span>
-        </article>
-
-        <article class="universo-card universo-entidades" data-universo="entidades">
-            <div class="universo-card-conteudo">
-                <span>03 — OCORRÊNCIAS</span>
-                <h3>ENTIDADES</h3>
-                <p>Descubra as manifestações presentes em Morsépe.</p>
-            </div>
-            <span class="universo-card-indice">EXPLORE →</span>
-        </article>
-
+        {% endfor %}
     </div>
 
 <div id="universo-exploracao" class="universo-exploracao" hidden>
@@ -213,7 +196,22 @@
     <div class="biblioteca-conteudo">
 
         <div class="biblioteca-categoria" id="categoria-quadrinhos">
-            <div class="biblioteca-vazia">
+    {% if capitulos_quadrinhos %}
+    <div class="biblioteca-lista">
+        {% for capitulo in capitulos_quadrinhos %}
+        <article class="capitulo-card" data-capitulo="{{ capitulo.pk }}">
+            <span class="capitulo-numero">{{ capitulo.numero|stringformat:"02d" }}</span>
+            <div class="capitulo-informacoes">
+                <small>CAP&Iacute;TULO {{ capitulo.numero|stringformat:"02d" }}</small>
+                <h3>{{ capitulo.titulo }}</h3>
+                <p>{{ capitulo.resumo }}</p>
+            </div>
+            <span class="capitulo-acessar">LER REGISTRO &rarr;</span>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+<div class="biblioteca-vazia">
                 <span class="vazia-indice">ACERVO / 001</span>
 
                 <div class="vazia-mensagem">
@@ -229,100 +227,28 @@
                     ILHA DE MORSÉPE — ACERVO VISUAL
                 </span>
             </div>
-        </div>
+    {% endif %}
+</div>
 
         
 <div class="biblioteca-categoria" id="categoria-literatura" hidden>
-
     <div class="biblioteca-lista-cabecalho">
         <span>LITERATURA</span>
-        <span>08 REGISTROS</span>
+        <span>{{ capitulos_literatura|length|stringformat:"02d" }} REGISTROS</span>
     </div>
-
     <div class="biblioteca-lista" id="lista-literatura">
-
-    <article class="capitulo-card" data-capitulo="1">
-        <span class="capitulo-numero">01</span>
-        <div class="capitulo-informacoes">
-            <small>CAPÍTULO 01</small>
-            <h3>A Chegada</h3>
-            <p>Toda jornada começa com uma escolha. Nem todas permitem um retorno.</p>
-        </div>
-        <span class="capitulo-acessar">LER REGISTRO →</span>
-    </article>
-
-    <article class="capitulo-card" data-capitulo="2">
-        <span class="capitulo-numero">02</span>
-        <div class="capitulo-informacoes">
-            <small>CAPÍTULO 02</small>
-            <h3>O Encontro com o Desconhecido</h3>
-            <p>Há coisas que não deveriam ser encontradas. Muito menos compreendidas.</p>
-        </div>
-        <span class="capitulo-acessar">LER REGISTRO →</span>
-    </article>
-
-    <article class="capitulo-card" data-capitulo="3">
-        <span class="capitulo-numero">03</span>
-        <div class="capitulo-informacoes">
-            <small>CAPÍTULO 03</small>
-            <h3>A Floresta</h3>
-            <p>Algumas trilhas levam a lugares que não deveriam existir.</p>
-        </div>
-        <span class="capitulo-acessar">LER REGISTRO →</span>
-    </article>
-
-    <article class="capitulo-card" data-capitulo="4">
-        <span class="capitulo-numero">04</span>
-        <div class="capitulo-informacoes">
-            <small>CAPÍTULO 04</small>
-            <h3>O Poder que Ofusca a Sanidade</h3>
-            <p>Todo poder tem um preço. Nem todos estão preparados para pagá-lo.</p>
-        </div>
-        <span class="capitulo-acessar">LER REGISTRO →</span>
-    </article>
-
-    <article class="capitulo-card" data-capitulo="5">
-        <span class="capitulo-numero">05</span>
-        <div class="capitulo-informacoes">
-            <small>CAPÍTULO 05</small>
-            <h3>Redenção</h3>
-            <p>Às vezes, sobreviver exige enfrentar aquilo que mais tememos.</p>
-        </div>
-        <span class="capitulo-acessar">LER REGISTRO →</span>
-    </article>
-
-    <article class="capitulo-card" data-capitulo="6">
-        <span class="capitulo-numero">06</span>
-        <div class="capitulo-informacoes">
-            <small>CAPÍTULO 06</small>
-            <h3>Entre Sombras e Reflexos</h3>
-            <p>Nem tudo que parece familiar realmente pertence a você.</p>
-        </div>
-        <span class="capitulo-acessar">LER REGISTRO →</span>
-    </article>
-
-    <article class="capitulo-card" data-capitulo="7">
-        <span class="capitulo-numero">07</span>
-        <div class="capitulo-informacoes">
-            <small>CAPÍTULO 07</small>
-            <h3>Eles te Observam</h3>
-            <p>Há olhares que você sente, mesmo quando não consegue encontrá-los.</p>
-        </div>
-        <span class="capitulo-acessar">LER REGISTRO →</span>
-    </article>
-
-    <article class="capitulo-card" data-capitulo="8">
-        <span class="capitulo-numero">08</span>
-        <div class="capitulo-informacoes">
-            <small>CAPÍTULO 08</small>
-            <h3>Minha menininha…</h3>
-            <p>Algumas histórias escondem horrores por trás de portas aparentemente comuns.</p>
-        </div>
-        <span class="capitulo-acessar">LER REGISTRO →</span>
-    </article>
-
+        {% for capitulo in capitulos_literatura %}
+        <article class="capitulo-card" data-capitulo="{{ capitulo.pk }}">
+            <span class="capitulo-numero">{{ capitulo.numero|stringformat:"02d" }}</span>
+            <div class="capitulo-informacoes">
+                <small>CAP&Iacute;TULO {{ capitulo.numero|stringformat:"02d" }}</small>
+                <h3>{{ capitulo.titulo }}</h3>
+                <p>{{ capitulo.resumo }}</p>
+            </div>
+            <span class="capitulo-acessar">LER REGISTRO &rarr;</span>
+        </article>
+        {% endfor %}
     </div>
-
 </div>
 
     </div>
@@ -353,6 +279,27 @@
         </div>
 
         <h2 id="leitor-titulo">A Chegada</h2>
+
+        <div class="leitor-favorito" id="leitor-favorito-area" hidden>
+            {% if request.user.is_authenticated %}
+            <button type="button" id="leitor-favorito-botao" aria-pressed="false">
+                <span class="leitor-favorito-icone" id="leitor-favorito-icone" aria-hidden="true">&#9825;</span>
+                <span id="leitor-favorito-texto">ADICIONAR AOS FAVORITOS</span>
+            </button>
+            <span class="leitor-favorito-status" id="leitor-favorito-status" aria-live="polite"></span>
+            {% else %}
+            <a id="leitor-favorito-login" href="{% url 'contas:login' %}">
+                <span class="leitor-favorito-icone" aria-hidden="true">&#9825;</span>
+                ENTRE NA SUA CONTA PARA SALVAR NOS FAVORITOS
+            </a>
+            {% endif %}
+        </div>
+
+        <div class="leitor-retomar" id="leitor-retomar" hidden>
+            <span>HÁ UM PROGRESSO SALVO NESTE CAPÍTULO.</span>
+            <button type="button" id="leitor-continuar">CONTINUAR DE ONDE PAROU</button>
+            <button type="button" id="leitor-comecar">COMEÇAR DO INÍCIO</button>
+        </div>
 
         <div class="leitor-divisor"></div>
 
@@ -391,27 +338,38 @@
     </div>
 
     <div class="arquivos-categorias">
-
-        <button class="arquivo-categoria ativo" data-categoria="relatorios">
-            RELATÓRIOS
+        <button class="arquivo-categoria ativo" type="button" data-categoria="todos" aria-pressed="true">
+            TODOS
         </button>
-
-        <button class="arquivo-categoria" data-categoria="documentos">
-            DOCUMENTOS
+        {% for categoria in documentos_categorias %}
+        <button class="arquivo-categoria" type="button" data-categoria="{{ categoria.slug }}" aria-pressed="false">
+            {{ categoria.titulo|upper }}
         </button>
-
-        <button class="arquivo-categoria" data-categoria="registros">
-            REGISTROS
-        </button>
-
-        <button class="arquivo-categoria" data-categoria="classificados">
-            CLASSIFICADOS
-        </button>
-
+        {% endfor %}
     </div>
 
     <div class="arquivos-conteudo" id="arquivos-conteudo">
-      </div>
+        {% for categoria in documentos_categorias %}
+        <div class="arquivos-lista" data-arquivos-categoria="{{ categoria.slug }}">
+            {% for documento in categoria.documentos %}
+            <div class="arquivo-card">
+                <div class="arquivo-card-topo">
+                    <span>{{ documento.tipo }}</span>
+                    <span class="arquivo-status">{{ documento.get_nivel_acesso_display|upper }}</span>
+                </div>
+                <h3>{{ documento.titulo }}</h3>
+                <p>{{ documento.resumo }}</p>
+                <div class="arquivo-metadados">
+                    <div><span>IDENTIFICA&Ccedil;&Atilde;O</span><p>{{ documento.identificacao }}</p></div>
+                    <div><span>DATA</span><p>{{ documento.data_referencia }}</p></div>
+                    <div><span>CLASSIFICA&Ccedil;&Atilde;O</span><p>{{ documento.get_classificacao_display|upper }}</p></div>
+                </div>
+                <button type="button" class="arquivo-abrir" data-arquivo="{{ documento.pk }}">ABRIR DOCUMENTO &rarr;</button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
 
 </section>
 
@@ -429,27 +387,32 @@
     </div>
 
     <div class="galeria-categorias">
-
-        <button class="galeria-categoria ativo" data-categoria="ilustracoes">
-            ILUSTRAÇÕES
+        {% for item in galeria_categorias %}
+        <button class="galeria-categoria{% if forloop.first %} ativo{% endif %}" data-categoria="{{ item.categoria.slug }}">
+            {{ item.categoria.titulo|upper }}
         </button>
-
-        <button class="galeria-categoria" data-categoria="personagens">
-            PERSONAGENS
-        </button>
-
-        <button class="galeria-categoria" data-categoria="criaturas">
-            CRIATURAS
-        </button>
-
-        <button class="galeria-categoria" data-categoria="cenarios">
-            CENÁRIOS
-        </button>
-
+        {% endfor %}
     </div>
 
     <div class="galeria-conteudo" id="galeria-conteudo">
-
+        {% for item in galeria_categorias %}
+        <div class="galeria-categoria-conteudo" data-galeria-categoria="{{ item.categoria.slug }}" {% if not forloop.first %}hidden{% endif %}>
+            {% if item.imagens %}
+            <div class="galeria-lista" style="display: flex; flex-direction: row; justify-content: flex-start; align-items: flex-start; gap: 15px;">
+                {% for registro in item.imagens %}
+                <div class="galeria-item">
+                    <img src="{{ registro.url }}" alt="{{ registro.imagem.texto_alternativo }}" data-registro="{{ registro.imagem.identificacao }}" data-titulo="{{ registro.imagem.titulo }}" data-descricao="{{ registro.imagem.descricao }}" style="height: 240px; object-fit: cover;">
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="galeria-vazio">
+                <span>{{ item.categoria.mensagem_vazia_titulo }}</span>
+                <p>{{ item.categoria.mensagem_vazia }}</p>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
     </div>
 
 <div class="galeria-visualizador" id="galeria-visualizador" hidden>
@@ -478,15 +441,10 @@
 
     </main>
 
+{{ capitulos_json|json_script:"capitulos-data" }}
+{{ documentos_json|json_script:"documentos-data" }}
+{{ catalogos_universo_json|json_script:"universo-data" }}
 <script type="module">
-import capitulo01 from "/static/inicio/capitulos/capitulo-01.js";
-import capitulo02 from "/static/inicio/capitulos/capitulo-02.js";
-import capitulo03 from "/static/inicio/capitulos/capitulo-03.js";
-import capitulo04 from "/static/inicio/capitulos/capitulo-04.js";
-import capitulo05 from "/static/inicio/capitulos/capitulo-05.js";
-import capitulo06 from "/static/inicio/capitulos/capitulo-06.js";
-import capitulo07 from "/static/inicio/capitulos/capitulo-07.js";
-import capitulo08 from "/static/inicio/capitulos/capitulo-08.js";
 document.addEventListener("DOMContentLoaded", function () {
 
     // NAVEGAÇÃO DA BIBLIOTECA
@@ -529,62 +487,329 @@ document.addEventListener("DOMContentLoaded", function () {
     const botaoVoltar = document.getElementById("voltar-biblioteca");
     const botaoAnterior = document.getElementById("capitulo-anterior");
     const botaoProximo = document.getElementById("proximo-capitulo");
+    const conviteRetomar = document.getElementById("leitor-retomar");
+    const botaoContinuar = document.getElementById("leitor-continuar");
+    const botaoComecar = document.getElementById("leitor-comecar");
+    const areaFavorito = document.getElementById("leitor-favorito-area");
+    const botaoFavorito = document.getElementById("leitor-favorito-botao");
+    const iconeFavorito = document.getElementById("leitor-favorito-icone");
+    const textoFavorito = document.getElementById("leitor-favorito-texto");
+    const statusFavorito = document.getElementById("leitor-favorito-status");
+    const linkFavoritoLogin = document.getElementById("leitor-favorito-login");
+    const membroAutenticado = {{ request.user.is_authenticated|yesno:"true,false" }};
+    const urlAbrirLeitura = "{% url 'contas:iniciar_leitura' 0 %}";
+    const urlSalvarLeitura = "{% url 'contas:salvar_progresso' 0 %}";
+    const urlAlternarFavorito = "{% url 'contas:alternar_favorito' 0 %}";
+    const urlLogin = "{% url 'contas:login' %}";
 
     const cards = document.querySelectorAll(".capitulo-card");
-
+    const capitulosDados = JSON.parse(
+        document.getElementById("capitulos-data").textContent
+    );
+    let capitulosAtivos = [];
     let capituloAtual = 0;
+    let capituloAbertoId = null;
+    let progressoPendente = null;
+    let aguardandoEscolhaRetomada = false;
+    let temporizadorProgresso = null;
+    let salvamentoSuspenso = false;
+    let restauracaoEmAndamento = false;
+    let leitorRolou = false;
+    let ignorarRolagemAte = 0;
 
-    const capitulos = Array.from(cards).map((card, index) => ({
-        numero: index + 1,
-        titulo: card.querySelector("h3").textContent.trim()
-    }));
+    function aguardarLayoutEstavel() {
+        return new Promise(resolve => {
+            requestAnimationFrame(() => requestAnimationFrame(resolve));
+        });
+    }
 
-const textosCapitulos = {
-    0: capitulo01,
-    1: capitulo02,
-    2: capitulo03,
-    3: capitulo04,
-    4: capitulo05,
-    5: capitulo06,
-    6: capitulo07,
-    7: capitulo08
-};
+    function csrfToken() {
+        const cookie = document.cookie.split("; ").find(item => item.startsWith("csrftoken="));
+        return cookie ? decodeURIComponent(cookie.split("=")[1]) : "";
+    }
 
-    function abrirCapitulo(indice) {
+    function urlDoCapitulo(modelo, id) {
+        return modelo.replace(/\/0\//, "/" + id + "/");
+    }
+
+    function atualizarEstadoFavorito(favoritado) {
+        if (!botaoFavorito) return;
+        botaoFavorito.setAttribute("aria-pressed", String(favoritado));
+        botaoFavorito.classList.toggle("favoritado", favoritado);
+        iconeFavorito.innerHTML = favoritado ? "&#9829;" : "&#9825;";
+        textoFavorito.textContent = favoritado
+            ? "REMOVER DOS FAVORITOS"
+            : "ADICIONAR AOS FAVORITOS";
+    }
+
+    if (botaoFavorito) {
+        botaoFavorito.addEventListener("click", async function () {
+            if (!capituloAbertoId || botaoFavorito.disabled) return;
+            botaoFavorito.disabled = true;
+            statusFavorito.textContent = "";
+            try {
+                const resposta = await fetch(
+                    urlDoCapitulo(urlAlternarFavorito, capituloAbertoId),
+                    {
+                        method: "POST",
+                        credentials: "same-origin",
+                        headers: { "X-CSRFToken": csrfToken() }
+                    }
+                );
+                if (!resposta.ok) {
+                    statusFavorito.textContent = resposta.status === 403
+                        ? "Este capítulo não está disponível para sua conta."
+                        : "Não foi possível atualizar seus favoritos. Tente novamente.";
+                    return;
+                }
+                const dados = await resposta.json();
+                const capitulo = capitulosDados.find(item => item.id === capituloAbertoId);
+                if (capitulo) capitulo.favoritado = dados.favoritado;
+                atualizarEstadoFavorito(dados.favoritado);
+                statusFavorito.textContent = dados.favoritado
+                    ? "CAPÍTULO ADICIONADO AOS FAVORITOS."
+                    : "CAPÍTULO REMOVIDO DOS FAVORITOS.";
+            } catch (erro) {
+                statusFavorito.textContent = "Não foi possível atualizar seus favoritos. Tente novamente.";
+            } finally {
+                botaoFavorito.disabled = false;
+            }
+        });
+    }
+
+    async function solicitarDadosLeitura(capituloId) {
+        if (!membroAutenticado) return null;
+        try {
+            const resposta = await fetch(urlDoCapitulo(urlAbrirLeitura, capituloId), {
+                method: "POST",
+                credentials: "same-origin",
+                headers: { "X-CSRFToken": csrfToken() }
+            });
+            if (!resposta.ok || resposta.redirected) return null;
+            return await resposta.json();
+        } catch (erro) {
+            return null;
+        }
+    }
+
+    function blocoVisivelAtual() {
+        const blocos = Array.from(texto.querySelectorAll("[data-bloco-id]"));
+        if (!blocos.length) return null;
+        const limite = window.innerHeight * 0.35;
+        let visivel = blocos[0];
+        for (const bloco of blocos) {
+            if (bloco.getBoundingClientRect().top <= limite) visivel = bloco;
+            else break;
+        }
+        return visivel;
+    }
+
+    function marcadorFinalVisivel() {
+        const marcador = texto.querySelector(".leitor-fim-marcador");
+        if (!marcador || !leitorRolou) return false;
+        const limite = marcador.getBoundingClientRect();
+        return limite.top <= window.innerHeight && limite.bottom >= 0;
+    }
+
+    async function salvarProgressoAtual() {
+        if (!membroAutenticado || leitor.hidden || !capituloAbertoId || aguardandoEscolhaRetomada || salvamentoSuspenso) return;
+        const fimAlcancado = marcadorFinalVisivel();
+        const blocos = texto.querySelectorAll("[data-bloco-id]");
+        const bloco = fimAlcancado && blocos.length
+            ? blocos[blocos.length - 1]
+            : blocoVisivelAtual();
+        if (!bloco && !fimAlcancado) return;
+        const dados = new URLSearchParams({
+            posicao: bloco ? bloco.dataset.blocoId : "0",
+            concluido: fimAlcancado ? "1" : "0"
+        });
+        try {
+            await fetch(urlDoCapitulo(urlSalvarLeitura, capituloAbertoId), {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "X-CSRFToken": csrfToken(),
+                    "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+                },
+                body: dados,
+                keepalive: true
+            });
+        } catch (erro) {
+            // A leitura continua normalmente se o salvamento estiver indisponível.
+        }
+    }
+
+    function programarSalvamentoProgresso() {
+        if (!membroAutenticado || leitor.hidden || !capituloAbertoId || aguardandoEscolhaRetomada || salvamentoSuspenso) return;
+        window.clearTimeout(temporizadorProgresso);
+        temporizadorProgresso = window.setTimeout(salvarProgressoAtual, 900);
+    }
+
+    window.addEventListener("scroll", function () {
+        if (leitor.hidden) return;
+        if (!restauracaoEmAndamento && performance.now() > ignorarRolagemAte) leitorRolou = true;
+        programarSalvamentoProgresso();
+    }, { passive: true });
+    window.addEventListener("pagehide", salvarProgressoAtual);
+
+    async function abrirCapitulo(indice) {
         capituloAtual = indice;
 
-        const capitulo = capitulos[indice];
+        const capitulo = capitulosAtivos[indice];
+        if (capituloAbertoId && capituloAbertoId !== capitulo.id) {
+            window.clearTimeout(temporizadorProgresso);
+            await salvarProgressoAtual();
+        }
+        salvamentoSuspenso = true;
+        aguardandoEscolhaRetomada = true;
+        const dadosLeitura = await solicitarDadosLeitura(capitulo.id);
+        capituloAbertoId = capitulo.id;
+        progressoPendente = dadosLeitura && dadosLeitura.progresso_salvo
+            ? dadosLeitura.posicao
+            : null;
+        aguardandoEscolhaRetomada = false;
+        conviteRetomar.hidden = true;
 
-        numero.textContent = "CAPÍTULO " + String(capitulo.numero).padStart(2, "0");
+        numero.textContent = "CAP\u00cdTULO " + String(capitulo.numero).padStart(2, "0");
         document.getElementById("leitor-progresso").textContent =
             String(indice + 1).padStart(2, "0") + " / " +
-            String(capitulos.length).padStart(2, "0");
+            String(capitulosAtivos.length).padStart(2, "0");
         document.getElementById("leitor-barra-progresso").style.width =
-            ((indice + 1) / capitulos.length) * 100 + "%";
+            ((indice + 1) / capitulosAtivos.length) * 100 + "%";
         titulo.textContent = capitulo.titulo;
+        areaFavorito.hidden = false;
+        if (botaoFavorito) {
+            atualizarEstadoFavorito(capitulo.favoritado);
+            statusFavorito.textContent = "";
+        } else if (linkFavoritoLogin) {
+            linkFavoritoLogin.href = urlLogin + "?next=" + encodeURIComponent("/?capitulo=" + capitulo.id);
+        }
 
-        texto.innerHTML = textosCapitulos[indice] || "<p>Este capítulo ainda não está disponível.</p>";
+        texto.replaceChildren();
+        if (capitulo.blocos.length) {
+            capitulo.blocos.forEach(bloco => {
+                const elemento = document.createElement(
+                    bloco.tipo === "subtitulo" ? "h2" : "p"
+                );
+                elemento.dataset.blocoId = bloco.id;
+                const trecho = bloco.trecho_italico;
+                const inicioTrecho = trecho ? bloco.texto.indexOf(trecho) : -1;
+                if (inicioTrecho >= 0) {
+                    elemento.appendChild(document.createTextNode(bloco.texto.slice(0, inicioTrecho)));
+                    const enfase = document.createElement("em");
+                    enfase.textContent = trecho;
+                    elemento.appendChild(enfase);
+                    elemento.appendChild(document.createTextNode(
+                        bloco.texto.slice(inicioTrecho + trecho.length)
+                    ));
+                } else {
+                    elemento.textContent = bloco.texto;
+                }
+                texto.appendChild(elemento);
+            });
+        } else {
+            const aviso = document.createElement("p");
+            aviso.textContent = capitulo.resumo;
+            texto.appendChild(aviso);
+        }
+        const marcadorFinal = document.createElement("span");
+        marcadorFinal.className = "leitor-fim-marcador";
+        marcadorFinal.setAttribute("aria-hidden", "true");
+        texto.appendChild(marcadorFinal);
 
         bibliotecaNav.hidden = true;
         bibliotecaConteudo.hidden = true;
         leitor.hidden = false;
 
         botaoAnterior.disabled = indice === 0;
-        botaoProximo.disabled = indice === capitulos.length - 1;
+        botaoProximo.disabled = indice === capitulosAtivos.length - 1;
 
         window.scrollTo({
             top: document.getElementById("capitulos").offsetTop,
-            behavior: "smooth"
+            behavior: "instant"
         });
+        restauracaoEmAndamento = true;
+        await aguardarLayoutEstavel();
+        restauracaoEmAndamento = false;
+        ignorarRolagemAte = performance.now() + 100;
+        leitorRolou = false;
+
+        const posicaoValida = progressoPendente !== null &&
+            capitulo.blocos.some(bloco => bloco.id === progressoPendente);
+        if (posicaoValida) {
+            aguardandoEscolhaRetomada = true;
+            conviteRetomar.hidden = false;
+        } else {
+            aguardandoEscolhaRetomada = false;
+            salvamentoSuspenso = false;
+            programarSalvamentoProgresso();
+        }
     }
 
-    cards.forEach((card, indice) => {
+    botaoContinuar.addEventListener("click", async function () {
+        const bloco = texto.querySelector('[data-bloco-id="' + progressoPendente + '"]');
+        salvamentoSuspenso = true;
+        aguardandoEscolhaRetomada = true;
+        restauracaoEmAndamento = true;
+        conviteRetomar.hidden = true;
+        if (bloco) bloco.scrollIntoView({ behavior: "instant", block: "start" });
+        await aguardarLayoutEstavel();
+        ignorarRolagemAte = performance.now() + 100;
+        leitorRolou = false;
+        restauracaoEmAndamento = false;
+        aguardandoEscolhaRetomada = false;
+        salvamentoSuspenso = false;
+        programarSalvamentoProgresso();
+    });
+
+    botaoComecar.addEventListener("click", async function () {
+        salvamentoSuspenso = true;
+        aguardandoEscolhaRetomada = true;
+        restauracaoEmAndamento = true;
+        conviteRetomar.hidden = true;
+        texto.scrollIntoView({ behavior: "instant", block: "start" });
+        await aguardarLayoutEstavel();
+        ignorarRolagemAte = performance.now() + 100;
+        leitorRolou = false;
+        restauracaoEmAndamento = false;
+        aguardandoEscolhaRetomada = false;
+        salvamentoSuspenso = false;
+        programarSalvamentoProgresso();
+    });
+
+    cards.forEach(card => {
         card.addEventListener("click", function () {
-            abrirCapitulo(indice);
+            const capitulo = capitulosDados.find(
+                item => item.id === Number(this.dataset.capitulo)
+            );
+            if (!capitulo) return;
+            capitulosAtivos = capitulosDados.filter(
+                item => item.formato === capitulo.formato
+            );
+            abrirCapitulo(capitulosAtivos.findIndex(item => item.id === capitulo.id));
         });
     });
 
-       botaoVoltar.addEventListener("click", function () {
+    const capituloSolicitado = new URLSearchParams(window.location.search).get("capitulo");
+    if (capituloSolicitado) {
+        const cartaoSolicitado = Array.from(cards).find(
+            card => card.dataset.capitulo === capituloSolicitado
+        );
+        const dadosSolicitados = capitulosDados.find(
+            capitulo => String(capitulo.id) === capituloSolicitado
+        );
+        if (cartaoSolicitado && dadosSolicitados) {
+            const botaoFormato = Array.from(botoes).find(
+                botao => botao.dataset.formato === dadosSolicitados.formato
+            );
+            if (botaoFormato) botaoFormato.click();
+            cartaoSolicitado.click();
+        }
+    }
+
+       botaoVoltar.addEventListener("click", async function () {
+        window.clearTimeout(temporizadorProgresso);
+        await salvarProgressoAtual();
         leitor.hidden = true;
         bibliotecaNav.hidden = false;
         bibliotecaConteudo.hidden = false;
@@ -597,504 +822,103 @@ const textosCapitulos = {
     });
 
     botaoProximo.addEventListener("click", function () {
-        if (capituloAtual < capitulos.length - 1) {
+        if (capituloAtual < capitulosAtivos.length - 1) {
             abrirCapitulo(capituloAtual + 1);
         }
     });
 
     const botoesArquivo = document.querySelectorAll(".arquivo-categoria");
     const conteudoArquivos = document.getElementById("arquivos-conteudo");
-
-    const mensagensArquivos = {
-        relatorios: {
-            conteudo: `
-<div class="arquivos-lista">
-
-    <div class="arquivo-card">
-
-        <div class="arquivo-card-topo">
-            <span>RELATÓRIO • MODELO</span>
-            <span class="arquivo-status">DISPONÍVEL</span>
-        </div>
-
-        <h3>Registro de expedição</h3>
-
-        <p>
-            Modelo de documentação para relatórios
-            de expedições realizadas na ilha.
-        </p>
-
-        <div class="arquivo-metadados">
-            <div>
-                <span>IDENTIFICAÇÃO</span>
-                <p>MODELO-001</p>
-            </div>
-            <div>
-                <span>DATA</span>
-                <p>NÃO DEFINIDA</p>
-            </div>
-            <div>
-                <span>CLASSIFICAÇÃO</span>
-                <p>PÚBLICA</p>
-            </div>
-        </div>
-
-        <button type="button" class="arquivo-abrir"
-            data-arquivo="modelo-expedicao">
-            ABRIR DOCUMENTO →
-        </button>
-
-    </div>
-
-    <div class="arquivo-card">
-
-        <div class="arquivo-card-topo">
-            <span>RELATÓRIO • MODELO</span>
-            <span class="arquivo-status">DISPONÍVEL</span>
-        </div>
-
-        <h3>Ficha de observação</h3>
-
-        <p>
-            Modelo de registro para observações
-            realizadas durante uma investigação.
-        </p>
-
-        <div class="arquivo-metadados">
-            <div>
-                <span>IDENTIFICAÇÃO</span>
-                <p>MODELO-002</p>
-            </div>
-            <div>
-                <span>DATA</span>
-                <p>NÃO DEFINIDA</p>
-            </div>
-            <div>
-                <span>CLASSIFICAÇÃO</span>
-                <p>PÚBLICA</p>
-            </div>
-        </div>
-
-        <button type="button" class="arquivo-abrir"
-            data-arquivo="modelo-observacao">
-            ABRIR DOCUMENTO →
-        </button>
-
-    </div>
-
-</div>
-            `
-        },
-
-documentos: {
-    conteudo: `
-        <div class="arquivos-lista">
-
-            <div class="arquivo-card">
-                <div class="arquivo-card-topo">
-                    <span>DOCUMENTO • MODELO</span>
-                    <span class="arquivo-status">DISPONÍVEL</span>
-                </div>
-
-                <h3>Ficha de identificação</h3>
-
-                <p>
-                    Modelo de registro para identificação
-                    de pessoas envolvidas nas expedições.
-                </p>
-
-                <div class="arquivo-metadados">
-                    <div>
-                        <span>IDENTIFICAÇÃO</span>
-                        <p>DOC-001</p>
-                    </div>
-                    <div>
-                        <span>DATA</span>
-                        <p>NÃO DEFINIDA</p>
-                    </div>
-                    <div>
-                        <span>CLASSIFICAÇÃO</span>
-                        <p>PÚBLICA</p>
-                    </div>
-                </div>
-
-                <button type="button" class="arquivo-abrir" data-arquivo="ficha-identificacao">
-                    ABRIR DOCUMENTO →
-                </button>
-            </div>
-
-            <div class="arquivo-card">
-                <div class="arquivo-card-topo">
-                    <span>DOCUMENTO • MODELO</span>
-                    <span class="arquivo-status">DISPONÍVEL</span>
-                </div>
-
-                <h3>Termo de autorização</h3>
-
-                <p>
-                    Modelo de autorização para participação
-                    em expedições e atividades de investigação.
-                </p>
-
-                <div class="arquivo-metadados">
-                    <div>
-                        <span>IDENTIFICAÇÃO</span>
-                        <p>DOC-002</p>
-                    </div>
-                    <div>
-                        <span>DATA</span>
-                        <p>NÃO DEFINIDA</p>
-                    </div>
-                    <div>
-                        <span>CLASSIFICAÇÃO</span>
-                        <p>PÚBLICA</p>
-                    </div>
-                </div>
-
-                <button type="button" class="arquivo-abrir" data-arquivo="termo-autorizacao">
-                    ABRIR DOCUMENTO →
-                </button>
-            </div>
-
-        </div>
-    `
-},
-
-
-registros: {
-    conteudo: `
-        <div class="arquivos-lista">
-
-            <div class="arquivo-card">
-                <div class="arquivo-card-topo">
-                    <span>REGISTRO • MODELO</span>
-                    <span class="arquivo-status">DISPONÍVEL</span>
-                </div>
-
-                <h3>Transcrição de áudio</h3>
-
-                <p>
-                    Modelo de transcrição para gravações
-                    recuperadas durante as investigações.
-                </p>
-
-                <div class="arquivo-metadados">
-                    <div>
-                        <span>IDENTIFICAÇÃO</span>
-                        <p>REG-001</p>
-                    </div>
-                    <div>
-                        <span>DATA</span>
-                        <p>NÃO DEFINIDA</p>
-                    </div>
-                    <div>
-                        <span>CLASSIFICAÇÃO</span>
-                        <p>PÚBLICA</p>
-                    </div>
-                </div>
-
-                <button type="button" class="arquivo-abrir" data-arquivo="transcricao-audio">
-                    ABRIR DOCUMENTO →
-                </button>
-            </div>
-
-            <div class="arquivo-card">
-                <div class="arquivo-card-topo">
-                    <span>REGISTRO • MODELO</span>
-                    <span class="arquivo-status">DISPONÍVEL</span>
-                </div>
-
-                <h3>Registro audiovisual</h3>
-
-                <p>
-                    Modelo de catalogação para materiais
-                    em vídeo recuperados durante expedições.
-                </p>
-
-                <div class="arquivo-metadados">
-                    <div>
-                        <span>IDENTIFICAÇÃO</span>
-                        <p>REG-002</p>
-                    </div>
-                    <div>
-                        <span>DATA</span>
-                        <p>NÃO DEFINIDA</p>
-                    </div>
-                    <div>
-                        <span>CLASSIFICAÇÃO</span>
-                        <p>PÚBLICA</p>
-                    </div>
-                </div>
-
-                <button type="button" class="arquivo-abrir" data-arquivo="registro-audiovisual">
-                    ABRIR DOCUMENTO →
-                </button>
-            </div>
-
-        </div>
-    `
-},
-
-
-classificados: {
-    conteudo: `
-        <div class="arquivos-lista">
-
-            <div class="arquivo-card">
-                <div class="arquivo-card-topo">
-                    <span>ARQUIVO • RESTRITO</span>
-                    <span class="arquivo-status">RESTRITO</span>
-                </div>
-
-                <h3>Arquivo confidencial</h3>
-
-                <p>
-                    Documento contendo informações
-                    protegidas por classificação de acesso.
-                </p>
-
-                <div class="arquivo-metadados">
-                    <div>
-                        <span>IDENTIFICAÇÃO</span>
-                        <p>CLS-001</p>
-                    </div>
-                    <div>
-                        <span>DATA</span>
-                        <p>NÃO DEFINIDA</p>
-                    </div>
-                    <div>
-                        <span>CLASSIFICAÇÃO</span>
-                        <p>RESTRITA</p>
-                    </div>
-                </div>
-
-                <button type="button" class="arquivo-abrir" data-arquivo="arquivo-confidencial">
-                    ABRIR DOCUMENTO →
-                </button>
-            </div>
-
-            <div class="arquivo-card">
-                <div class="arquivo-card-topo">
-                    <span>RELATÓRIO • RESTRITO</span>
-                    <span class="arquivo-status">RESTRITO</span>
-                </div>
-
-                <h3>Relatório de incidente</h3>
-
-                <p>
-                    Registro de ocorrência com informações
-                    limitadas a pessoal autorizado.
-                </p>
-
-                <div class="arquivo-metadados">
-                    <div>
-                        <span>IDENTIFICAÇÃO</span>
-                        <p>CLS-002</p>
-                    </div>
-                    <div>
-                        <span>DATA</span>
-                        <p>NÃO DEFINIDA</p>
-                    </div>
-                    <div>
-                        <span>CLASSIFICAÇÃO</span>
-                        <p>RESTRITA</p>
-                    </div>
-                </div>
-
-                <button type="button" class="arquivo-abrir" data-arquivo="relatorio-incidente">
-                    ABRIR DOCUMENTO →
-                </button>
-            </div>
-
-        </div>
-    `
-}
-
-    };
-
-    botoesArquivo.forEach((botao) => {
-        botao.addEventListener("click", function () {
-            const categoria = this.dataset.categoria;
-            const arquivo = mensagensArquivos[categoria];
-
-            botoesArquivo.forEach((outroBotao) => {
-                outroBotao.classList.remove("ativo");
-            });
-
-    const documentosArquivos = {
-        "modelo-expedicao": {
-            titulo: "Registro de expedição",
-            identificacao: "MODELO-001",
-            classificacao: "PÚBLICA",
-            descricao: "Este é um modelo demonstrativo de documento destinado ao registro de expedições realizadas na Ilha de Morsépe."
-        },
-
-        "modelo-observacao": {
-            titulo: "Ficha de observação",
-            identificacao: "MODELO-002",
-            classificacao: "PÚBLICA",
-            descricao: "Este é um modelo demonstrativo de ficha para registrar observações realizadas durante uma investigação."
-        },
-    "ficha-identificacao": {
-        titulo: "Ficha de identificação",
-        identificacao: "DOC-001",
-        classificacao: "PÚBLICA",
-        descricao: "Este documento reúne os dados de identificação de pessoas envolvidas nas expedições, permitindo registrar informações essenciais de cada participante."
-    },
-
-    "termo-autorizacao": {
-        titulo: "Termo de autorização",
-        identificacao: "DOC-002",
-        classificacao: "PÚBLICA",
-        descricao: "Este documento formaliza a autorização para participação em expedições e atividades de investigação relacionadas à Ilha de Morsépe."
-    },
-
-
-    "transcricao-audio": {
-        titulo: "Transcrição de áudio",
-        identificacao: "REG-001",
-        classificacao: "PÚBLICA",
-        descricao: "Modelo de transcrição destinado ao registro textual de gravações recuperadas durante investigações, preservando falas, ruídos e observações relevantes."
-    },
-
-    "registro-audiovisual": {
-        titulo: "Registro audiovisual",
-        identificacao: "REG-002",
-        classificacao: "PÚBLICA",
-        descricao: "Modelo de catalogação para materiais audiovisuais recuperados durante expedições, incluindo identificação, origem e observações sobre o conteúdo."
-    },
-
-
-    "arquivo-confidencial": {
-        titulo: "Arquivo confidencial",
-        identificacao: "CLS-001",
-        classificacao: "RESTRITA",
-        descricao: "ACESSO RESTRITO. Este documento contém informações protegidas. Partes de seu conteúdo foram ocultadas por determinação da administração responsável pelos arquivos."
-    },
-
-    "relatorio-incidente": {
-        titulo: "Relatório de incidente",
-        identificacao: "CLS-002",
-        classificacao: "RESTRITA",
-        descricao: "ACESSO RESTRITO. Registro de uma ocorrência durante atividade de investigação. A consulta integral deste relatório não está autorizada para pessoal sem credencial adequada."
+    const documentos = JSON.parse(
+        document.getElementById("documentos-data").textContent
+    );
+    let categoriaArquivoAtual = "todos";
+
+    function mostrarCategoriaArquivo(categoria) {
+        categoriaArquivoAtual = categoria;
+        botoesArquivo.forEach(botao => {
+            const ativo = botao.dataset.categoria === categoria;
+            botao.classList.toggle("ativo", ativo);
+            botao.setAttribute("aria-pressed", String(ativo));
+        });
+        conteudoArquivos.querySelectorAll(".arquivo-leitura").forEach(leitura => leitura.remove());
+        conteudoArquivos.querySelectorAll("[data-arquivos-categoria]").forEach(lista => {
+            lista.hidden = categoria !== "todos" && lista.dataset.arquivosCategoria !== categoria;
+        });
     }
 
-    };
-
-    conteudoArquivos.addEventListener("click", function (event) {
-
-        const botaoAbrir = event.target.closest(".arquivo-abrir");
-
-        if (botaoAbrir) {
-
-            const categoriaAtiva = document.querySelector(".arquivo-categoria.ativo").dataset.categoria;
-            const conteudoAnterior = mensagensArquivos[categoriaAtiva].conteudo;
-
-            const documento = documentosArquivos[botaoAbrir.dataset.arquivo];
-
-            if (!documento) return;
-
-            conteudoArquivos.innerHTML = `
-                <div class="arquivo-leitura">
-
-                    <span>DOCUMENTAÇÃO • MODELO</span>
-
-                    <h2>${documento.titulo}</h2>
-
-                    <p>IDENTIFICAÇÃO: ${documento.identificacao}</p>
-                    <p>CLASSIFICAÇÃO: ${documento.classificacao}</p>
-
-                    <div class="arquivo-divisor"></div>
-
-                    <p>${documento.descricao}</p>
-
-                    <button type="button" class="arquivo-voltar">
-                        ← VOLTAR AOS ARQUIVOS
-                    </button>
-
-                </div>
-            `;
-
-            conteudoArquivos.querySelector(".arquivo-voltar")
-                .addEventListener("click", function () {
-                    conteudoArquivos.innerHTML = conteudoAnterior;
-                });
-        }
+    botoesArquivo.forEach(botao => {
+        botao.addEventListener("click", () => mostrarCategoriaArquivo(botao.dataset.categoria));
     });
 
-            this.classList.add("ativo");
+    document.addEventListener("click", event => {
+        const botaoRelacionado = event.target.closest(
+            ".localidade-documento, .entidade-documento"
+        );
+        if (!botaoRelacionado) return;
 
-            conteudoArquivos.innerHTML = arquivo.conteudo;
+        const documentoId = Number(botaoRelacionado.dataset.documento);
+        const botaoAbrir = Array.from(conteudoArquivos.querySelectorAll(".arquivo-abrir"))
+            .find(botao => Number(botao.dataset.arquivo) === documentoId);
+        const listaDocumento = botaoAbrir && botaoAbrir.closest("[data-arquivos-categoria]");
+        if (!botaoAbrir || !listaDocumento) return;
+
+        const botaoCategoria = Array.from(botoesArquivo).find(
+            botao => botao.dataset.categoria === listaDocumento.dataset.arquivosCategoria
+        );
+        if (botaoCategoria) botaoCategoria.click();
+        botaoAbrir.click();
+        document.getElementById("arquivos").scrollIntoView({ behavior: "smooth" });
+    });
+
+    conteudoArquivos.addEventListener("click", event => {
+        const botao = event.target.closest(".arquivo-abrir");
+        if (!botao) return;
+        const documento = documentos.find(item => item.id === Number(botao.dataset.arquivo));
+        if (!documento) return;
+
+        conteudoArquivos.querySelectorAll("[data-arquivos-categoria]").forEach(lista => {
+            lista.hidden = true;
         });
+        const leitura = document.createElement("div");
+        leitura.className = "arquivo-leitura";
+        leitura.innerHTML = "<span></span><h2></h2><p></p><p></p><div class=\"arquivo-divisor\"></div><p></p><button type=\"button\" class=\"arquivo-voltar\"></button>";
+        leitura.querySelector("span").textContent = documento.tipo;
+        leitura.querySelector("h2").textContent = documento.titulo;
+        const paragrafos = leitura.querySelectorAll("p");
+        paragrafos[0].textContent = "IDENTIFICA\u00c7\u00c3O: " + documento.identificacao;
+        paragrafos[1].textContent = "CLASSIFICA\u00c7\u00c3O: " + documento.classificacao;
+        paragrafos[2].textContent = documento.descricao_assinantes || documento.descricao;
+        leitura.querySelector(".arquivo-voltar").textContent = "\u2190 VOLTAR AOS ARQUIVOS";
+        leitura.querySelector(".arquivo-voltar").addEventListener("click", () => {
+            leitura.remove();
+            mostrarCategoriaArquivo(categoriaArquivoAtual);
+        });
+        conteudoArquivos.appendChild(leitura);
     });
 
-conteudoArquivos.innerHTML = mensagensArquivos.relatorios.conteudo;
+    mostrarCategoriaArquivo(categoriaArquivoAtual);
 
 const botoesGaleria = document.querySelectorAll(".galeria-categoria");
 const conteudoGaleria = document.getElementById("galeria-conteudo");
 
-const mensagensGaleria = {
-ilustracoes: `
-    <div class="galeria-lista" style="display: flex; flex-direction: row; justify-content: flex-start; align-items: flex-start; gap: 15px;">
-
-        <div class="galeria-item">
-           <img src="/static/inicio/galeria/ilustracao-01.jpg"
-     alt="Ilustração de Ilha de Morsépe"
-     data-registro="REGISTRO 001"
-     data-titulo="Ilustração 01"
-     data-descricao="Primeiro registro visual do acervo de Morsépe."
-     style="height: 240px; object-fit: cover;">
-        </div>
-
-        <div class="galeria-item">
-           <img src="/static/inicio/galeria/ilustracao-02.jpg"
-     alt="Ilustração de Ilha de Morsépe"
-     data-registro="REGISTRO 002"
-     data-titulo="Ilustração 02"
-     data-descricao="Segundo registro visual do acervo de Morsépe."
-     style="height: 240px; object-fit: cover;">
-        </div>
-
-    </div>
-`,
-
-    personagens: `
-        <div class="galeria-vazio">
-            <span>ACERVO EM PREPARAÇÃO</span>
-            <p>Os registros visuais dos personagens serão disponibilizados aqui.</p>
-        </div>
-    `,
-
-    criaturas: `
-        <div class="galeria-vazio">
-            <span>ACERVO EM PREPARAÇÃO</span>
-            <p>Os registros das criaturas da ilha serão disponibilizados aqui.</p>
-        </div>
-    `,
-
-    cenarios: `
-        <div class="galeria-vazio">
-            <span>ACERVO EM PREPARAÇÃO</span>
-            <p>Os registros dos cenários da ilha serão disponibilizados aqui.</p>
-        </div>
-    `
-};
-
-botoesGaleria.forEach((botao) => {
-    botao.addEventListener("click", function () {
-        const categoria = this.dataset.categoria;
-
-        botoesGaleria.forEach((outroBotao) => {
-            outroBotao.classList.remove("ativo");
-        });
-
-        this.classList.add("ativo");
-
-        conteudoGaleria.innerHTML = mensagensGaleria[categoria];
+function selecionarCategoriaGaleria(slug) {
+    botoesGaleria.forEach(botao => {
+        botao.classList.toggle("ativo", botao.dataset.categoria === slug);
     });
+    conteudoGaleria.querySelectorAll("[data-galeria-categoria]").forEach(categoria => {
+        categoria.hidden = categoria.dataset.galeriaCategoria !== slug;
+    });
+}
+
+botoesGaleria.forEach(botao => {
+    botao.addEventListener("click", () => selecionarCategoriaGaleria(botao.dataset.categoria));
 });
 
-conteudoGaleria.innerHTML = mensagensGaleria.ilustracoes;
+function imagensGaleriaAtiva() {
+    const categoria = conteudoGaleria.querySelector("[data-galeria-categoria]:not([hidden])");
+    return categoria ? categoria.querySelectorAll(".galeria-item img") : [];
+}
 
 const visualizador = document.getElementById("galeria-visualizador");
 const imagemAmpliada = document.getElementById("imagem-ampliada");
@@ -1113,7 +937,7 @@ imagemProxima.addEventListener("click", function () {
 });
 
 function trocarImagem(direcao) {
-    const imagens = conteudoGaleria.querySelectorAll(".galeria-item img");
+    const imagens = imagensGaleriaAtiva();
 
     indiceImagemAtual += direcao;
 
@@ -1153,7 +977,7 @@ document.getElementById("legenda-titulo").textContent =
 
 document.getElementById("legenda-descricao").textContent =
     imagem.dataset.descricao;
-        const imagens = conteudoGaleria.querySelectorAll(".galeria-item img");
+        const imagens = imagensGaleriaAtiva();
 const indice = Array.from(imagens).indexOf(imagem);
 indiceImagemAtual = indice;
 
@@ -1193,125 +1017,575 @@ document.addEventListener("keydown", function (event) {
 const cardsUniverso = document.querySelectorAll(".universo-card");
 const exploracaoUniverso = document.getElementById("universo-exploracao");
 
-const catalogosUniverso = {
-    localidades: {
-        titulo: "LOCALIDADES",
-        descricao: "Registros territoriais recuperados durante as expedições.",
-        registros: [
-            {
-               nome: "Vermênia",
-               status: "INVESTIGADO",
-               tipo: "disponivel",
-               descricao: "Vermênia é o maior e mais rico reino de Morsépe. Seu território abriga uma extensa variedade de estabelecimentos comerciais, mercados e centros de negociação, tornando-o um dos principais pontos de circulação de mercadorias e recursos da região. A abundância de riquezas e a atividade comercial fazem de Vermênia um território de grande importância para a economia do reino."
-            },
-            {
-                nome: "Hospedaria / Pub da Lívia",
-                status: "INVESTIGADO",
-                tipo: "disponivel",
-descricao: "Localizada no reino de Vermênia, a Hospedaria / Pub da Lívia é um estabelecimento que combina hospedagem e comércio, servindo como ponto de encontro para viajantes e visitantes. Sob os cuidados de Lívia, o local também funciona como um ponto de referência para aqueles que passam pela região. A hospedaria foi um dos primeiros lugares onde Larry Kirino encontrou abrigo após chegar à ilha, tornando-se um dos primeiros pontos de contato do protagonista com os habitantes de Morsépe."
-            },
-            {
-                nome: "Vila Pelicanos",
-                status: "INVESTIGADO",
-                tipo: "disponivel",
-descricao: "Vila Pelicanos é um pequeno povoado de Morsépe, caracterizado por suas ruas silenciosas, baixa população e habitantes pouco receptivos a visitantes. Apesar de sua aparente simplicidade, o local tornou-se alvo de uma investigação após relatos de uma matança descontrolada entre seus habitantes. Alguns dias após sua chegada à ilha e os primeiros acontecimentos estranhos que presenciou, Larry Kirino foi designado por Dona Lívia para integrar uma missão de investigação na vila. O objetivo é descobrir a origem dos ataques e identificar o que está provocando a sequência de mortes."
-            },
-            {
-                nome: "Hospedaria da Martha",
-                status: "ACESSO RESTRITO",
-                tipo: "restrito"
-            }
-        ]
-    },
+const catalogosUniverso = JSON.parse(
+    document.getElementById("universo-data").textContent
+);
 
-    personagens: {
-        titulo: "PERSONAGENS",
-        descricao: "Indivíduos identificados nos registros da investigação.",
-        registros: []
-    },
-
-    entidades: {
-        titulo: "ENTIDADES",
-        descricao: "Manifestações e ocorrências registradas em Morsépe.",
-        registros: []
-    }
-};
-
-cardsUniverso.forEach((card) => {
+cardsUniverso.forEach(card => {
     card.addEventListener("click", function () {
-        const categoria = this.dataset.universo;
-        const catalogo = catalogosUniverso[categoria];
+        const catalogo = catalogosUniverso.find(item => item.slug === this.dataset.universo);
+        if (!catalogo) return;
 
-    exploracaoUniverso.innerHTML = `
-    <button class="universo-voltar" id="universo-voltar">
-        ← VOLTAR AO UNIVERSO
-    </button>
+        exploracaoUniverso.replaceChildren();
+        const voltar = document.createElement("button");
+        voltar.className = "universo-voltar";
+        voltar.id = "universo-voltar";
+        voltar.textContent = "\u2190 VOLTAR AO UNIVERSO";
+        exploracaoUniverso.appendChild(voltar);
 
-    <div class="universo-exploracao-cabecalho">
-        <span>ARQUIVO DE INVESTIGAÇÃO</span>
-        <h3>${catalogo.titulo}</h3>
-        <p>${catalogo.descricao}</p>
-    </div>
+        const cabecalho = document.createElement("div");
+        cabecalho.className = "universo-exploracao-cabecalho";
+        cabecalho.innerHTML = "<span>ARQUIVO DE INVESTIGA\u00c7\u00c3O</span><h3></h3><p></p>";
+        cabecalho.querySelector("h3").textContent = catalogo.titulo;
+        cabecalho.querySelector("p").textContent = catalogo.descricao;
+        exploracaoUniverso.appendChild(cabecalho);
 
-    <div class="universo-registros" style="display: grid; grid-template-columns: 1fr;">
-        ${
-            catalogo.registros.length > 0
-            ? catalogo.registros.map(registro => `
-                <article class="universo-registro universo-registro-${registro.tipo}">
-                <div class="universo-registro-imagem">
-    <span>REGISTRO VISUAL PENDENTE</span>
-</div>
-                    <span class="universo-registro-status">
-                        ${registro.status}
-                    </span>
+        const lista = document.createElement("div");
+        if (catalogo.slug === "personagens") {
+            lista.className = "universo-personagens-lista";
 
-                    <h4>${registro.nome}</h4>
+            function abrirPainelPersonagem(conteudo) {
+                const painel = document.createElement("section");
+                painel.className = "personagem-ficha-painel";
+                const preparacao = lista.querySelector(".personagem-arquivos-preparacao");
+                const voltarFicha = document.createElement("button");
+                voltarFicha.type = "button";
+                voltarFicha.className = "personagem-voltar-lista";
+                voltarFicha.textContent = "← VOLTAR AOS ARQUIVOS";
+                voltarFicha.addEventListener("click", () => {
+                    if (preparacao) lista.appendChild(preparacao);
+                    painel.remove();
+                    lista.hidden = false;
+                });
+                painel.appendChild(voltarFicha);
+                painel.appendChild(conteudo);
+                if (preparacao) painel.appendChild(preparacao);
+                lista.hidden = true;
+                exploracaoUniverso.appendChild(painel);
+            }
 
-<p>
-    ${
-        registro.descricao ||
-        (
-            registro.tipo === "restrito"
-            ? "Este registro encontra-se sob classificação. Assine para obter acesso antecipado a novas investigações."
-            : "Registro disponível para consulta."
-        )
-    }
-</p>
+            catalogo.registros.forEach(registro => {
+                if (!registro.ficha_disponivel) {
+                    const arquivo = document.createElement("article");
+                    arquivo.className = "personagem-lista-item personagem-lista-indisponivel";
+                    const retratoIndisponivel = document.createElement("div");
+                    retratoIndisponivel.className = "personagem-retrato-lista personagem-retrato-indisponivel";
+                    const silhueta = document.createElement("span");
+                    silhueta.className = "personagem-silhueta";
+                    silhueta.setAttribute("aria-hidden", "true");
+                    retratoIndisponivel.appendChild(silhueta);
 
-                    ${
-                        registro.tipo === "restrito"
-                        ? '<span class="universo-registro-bloqueado">ACESSO EXCLUSIVO</span>'
-                        : '<span class="universo-registro-disponivel">REGISTRO DISPONÍVEL →</span>'
+                    const informacoesIndisponiveis = document.createElement("div");
+                    informacoesIndisponiveis.className = "personagem-resumo";
+                    const identificacao = document.createElement("span");
+                    identificacao.className = "personagem-identificacao-indisponivel";
+                    identificacao.textContent = "ARQUIVO NÃO IDENTIFICADO";
+                    const abrirArquivo = document.createElement("button");
+                    abrirArquivo.type = "button";
+                    abrirArquivo.className = "personagem-abrir-ficha";
+                    abrirArquivo.textContent = "ABRIR ARQUIVO";
+                    abrirArquivo.addEventListener("click", () => {
+                        const mensagem = document.createElement("div");
+                        mensagem.className = "personagem-arquivo-corrompido";
+                        const cabecalhoCorrompido = document.createElement("div");
+                        cabecalhoCorrompido.className = "corrompido-cabecalho";
+                        const codigoCabecalho = document.createElement("span");
+                        codigoCabecalho.className = "corrompido-codigo";
+                        codigoCabecalho.textContent = "LEITURA DE ARQUIVO // ERRO 0x00";
+                        const tituloCorrompido = document.createElement("h4");
+                        tituloCorrompido.className = "corrompido-titulo";
+                        tituloCorrompido.textContent = "ARQUIVO CORROMPIDO";
+                        tituloCorrompido.dataset.texto = tituloCorrompido.textContent;
+                        tituloCorrompido.setAttribute("aria-label", tituloCorrompido.textContent);
+                        cabecalhoCorrompido.append(codigoCabecalho, tituloCorrompido);
+
+                        const quadroSinal = document.createElement("div");
+                        quadroSinal.className = "corrompido-quadro-sinal";
+                        quadroSinal.setAttribute("aria-hidden", "true");
+                        const ruido = document.createElement("span");
+                        ruido.className = "corrompido-ruido";
+                        const faixaSinal = document.createElement("span");
+                        faixaSinal.className = "corrompido-faixa-sinal";
+                        const legendaSinal = document.createElement("span");
+                        legendaSinal.className = "corrompido-legenda-sinal";
+                        legendaSinal.textContent = "SINAL PERDIDO";
+                        quadroSinal.append(ruido, faixaSinal, legendaSinal);
+
+                        const rodapeCorrompido = document.createElement("div");
+                        rodapeCorrompido.className = "corrompido-rodape";
+                        const fragmentos = document.createElement("span");
+                        fragmentos.textContent = "▓▒░ // [ DADOS ILEGÍVEIS ]";
+                        const estadoSinal = document.createElement("span");
+                        estadoSinal.textContent = "FALHA DE LEITURA · 00:00:--";
+                        rodapeCorrompido.append(fragmentos, estadoSinal);
+
+                        mensagem.append(cabecalhoCorrompido, quadroSinal, rodapeCorrompido);
+                        abrirPainelPersonagem(mensagem);
+                    });
+                    informacoesIndisponiveis.append(identificacao, abrirArquivo);
+                    arquivo.append(retratoIndisponivel, informacoesIndisponiveis);
+                    lista.appendChild(arquivo);
+                    return;
+                }
+
+                const item = document.createElement("article");
+                item.className = "personagem-lista-item";
+                const retrato = document.createElement("div");
+                retrato.className = "personagem-retrato-lista";
+                if (registro.imagem_url) {
+                    const imagem = document.createElement("img");
+                    imagem.src = registro.imagem_url;
+                    imagem.alt = registro.imagem_alt;
+                    imagem.loading = "lazy";
+                    imagem.decoding = "async";
+                    retrato.appendChild(imagem);
+                } else {
+                    const semImagem = document.createElement("span");
+                    semImagem.textContent = "RETRATO INDISPONÍVEL";
+                    retrato.appendChild(semImagem);
+                }
+
+                const informacoes = document.createElement("div");
+                informacoes.className = "personagem-resumo";
+                const nome = document.createElement("h4");
+                nome.textContent = registro.nome;
+                informacoes.appendChild(nome);
+                if (registro.descricao) {
+                    const descricaoResumo = document.createElement("p");
+                    descricaoResumo.className = "personagem-descricao-resumo";
+                    descricaoResumo.textContent = registro.descricao;
+                    informacoes.appendChild(descricaoResumo);
+                }
+                const abrirFicha = document.createElement("button");
+                abrirFicha.type = "button";
+                abrirFicha.className = "personagem-abrir-ficha";
+                abrirFicha.textContent = "ABRIR FICHA";
+                abrirFicha.addEventListener("click", () => {
+                    const ficha = document.createElement("div");
+                    ficha.className = "personagem-ficha-conteudo";
+                    const cabecalhoFicha = document.createElement("div");
+                    cabecalhoFicha.className = "personagem-ficha-cabecalho";
+                    if (registro.imagem_url) {
+                        const imagemFicha = document.createElement("img");
+                        imagemFicha.className = "personagem-retrato-ficha";
+                        imagemFicha.src = registro.imagem_url;
+                        imagemFicha.alt = registro.imagem_alt;
+                        imagemFicha.decoding = "async";
+                        cabecalhoFicha.appendChild(imagemFicha);
+                    } else {
+                        const semImagemFicha = document.createElement("div");
+                        semImagemFicha.className = "personagem-retrato-ficha personagem-sem-imagem-cadastrada";
+                        semImagemFicha.setAttribute("aria-hidden", "true");
+                        const indicacaoSemImagem = document.createElement("span");
+                        indicacaoSemImagem.textContent = "IMAGEM NÃO CADASTRADA";
+                        semImagemFicha.appendChild(indicacaoSemImagem);
+                        cabecalhoFicha.appendChild(semImagemFicha);
                     }
-                </article>
-            `).join("")
-            : `
-                <div class="universo-registros-vazio">
-                    <span>REGISTROS NÃO DISPONÍVEIS</span>
-                    <p>Novas informações serão adicionadas ao arquivo em futuras investigações.</p>
-                </div>
-            `
+
+                    const identificacaoFicha = document.createElement("div");
+                    identificacaoFicha.className = "personagem-identificacao-ficha";
+                    const seloFicha = document.createElement("span");
+                    seloFicha.className = "personagem-selo-ficha";
+                    seloFicha.textContent = "ACERVO DE INVESTIGAÇÃO · MORSÉPE";
+                    identificacaoFicha.appendChild(seloFicha);
+                    const nomeFicha = document.createElement("h4");
+                    nomeFicha.textContent = registro.nome;
+                    identificacaoFicha.appendChild(nomeFicha);
+
+                    if (registro.informacoes_cadastrais.length) {
+                        const listaInformacoes = document.createElement("dl");
+                        listaInformacoes.className = "personagem-dados-cadastrais";
+                        registro.informacoes_cadastrais.forEach(informacao => {
+                            const campo = document.createElement("dt");
+                            campo.textContent = informacao.campo;
+                            const valor = document.createElement("dd");
+                            valor.textContent = informacao.valor;
+                            listaInformacoes.append(campo, valor);
+                        });
+                        identificacaoFicha.appendChild(listaInformacoes);
+                    }
+                    cabecalhoFicha.appendChild(identificacaoFicha);
+                    ficha.appendChild(cabecalhoFicha);
+
+                    const divisorFicha = document.createElement("div");
+                    divisorFicha.className = "personagem-divisor-ficha";
+                    divisorFicha.setAttribute("aria-hidden", "true");
+                    ficha.appendChild(divisorFicha);
+                    abrirPainelPersonagem(ficha);
+                });
+                informacoes.appendChild(abrirFicha);
+                item.append(retrato, informacoes);
+                lista.appendChild(item);
+            });
+
+            if (catalogo.tem_conteudo_exclusivo) {
+                const exclusivo = document.createElement("article");
+                exclusivo.className = "personagem-arquivo-exclusivo";
+                const rotuloExclusivo = document.createElement("span");
+                rotuloExclusivo.textContent = "ACESSO EXCLUSIVO";
+                const mensagemExclusiva = document.createElement("p");
+                mensagemExclusiva.textContent = "Há conteúdo reservado a membros autorizados.";
+                exclusivo.append(rotuloExclusivo, mensagemExclusiva);
+                lista.appendChild(exclusivo);
+            }
+
+            const preparacao = document.createElement("div");
+            preparacao.className = "personagem-arquivos-preparacao";
+            preparacao.setAttribute("aria-label", "Novos arquivos sendo preparados...");
+            const textoPreparacao = document.createElement("span");
+            textoPreparacao.textContent = "Novos arquivos sendo preparados";
+            const pontos = document.createElement("span");
+            pontos.className = "personagem-pontos-animados";
+            pontos.setAttribute("aria-hidden", "true");
+            for (let indice = 0; indice < 3; indice += 1) {
+                const ponto = document.createElement("span");
+                ponto.textContent = ".";
+                ponto.style.setProperty("--atraso-ponto", String(indice * 0.18) + "s");
+                pontos.appendChild(ponto);
+            }
+            preparacao.append(textoPreparacao, pontos);
+            lista.appendChild(preparacao);
+        } else if (catalogo.slug === "localidades") {
+            lista.className = "universo-localidades-lista";
+            catalogo.registros.forEach(registro => {
+                const artigo = document.createElement("article");
+                artigo.className = "localidade-card universo-registro universo-registro-" + registro.tipo;
+
+                const imagem = document.createElement("div");
+                imagem.className = "localidade-imagem";
+                if (registro.imagem_url) {
+                    const elementoImagem = document.createElement("img");
+                    elementoImagem.src = registro.imagem_url;
+                    elementoImagem.alt = registro.imagem_alt;
+                    elementoImagem.loading = "lazy";
+                    elementoImagem.decoding = "async";
+                    imagem.appendChild(elementoImagem);
+                } else {
+                    const pendente = document.createElement("span");
+                    pendente.textContent = "REGISTRO VISUAL PENDENTE";
+                    imagem.appendChild(pendente);
+                }
+                artigo.appendChild(imagem);
+
+                if (registro.status) {
+                    const status = document.createElement("span");
+                    status.className = "universo-registro-status";
+                    status.textContent = registro.status;
+                    artigo.appendChild(status);
+                }
+
+                const nome = document.createElement("h4");
+                nome.textContent = registro.nome;
+                artigo.appendChild(nome);
+
+                if (registro.descricao) {
+                    const descricao = document.createElement("p");
+                    descricao.textContent = registro.descricao;
+                    artigo.appendChild(descricao);
+                }
+
+                if (registro.documentos.length) {
+                    const secaoDocumentos = document.createElement("div");
+                    secaoDocumentos.className = "localidade-documentos";
+                    const tituloDocumentos = document.createElement("span");
+                    tituloDocumentos.className = "localidade-documentos-titulo";
+                    tituloDocumentos.textContent = "DOCUMENTOS RELACIONADOS";
+                    secaoDocumentos.appendChild(tituloDocumentos);
+                    registro.documentos.forEach(documento => {
+                        const abrirDocumento = document.createElement("button");
+                        abrirDocumento.type = "button";
+                        abrirDocumento.className = "localidade-documento";
+                        abrirDocumento.dataset.documento = documento.id;
+                        abrirDocumento.textContent = documento.titulo;
+                        secaoDocumentos.appendChild(abrirDocumento);
+                    });
+                    artigo.appendChild(secaoDocumentos);
+                }
+
+                const selo = document.createElement("span");
+                selo.className = registro.tipo === "restrito"
+                    ? "universo-registro-bloqueado"
+                    : "universo-registro-disponivel";
+                selo.textContent = registro.tipo === "restrito"
+                    ? "ACESSO RESTRITO"
+                    : "REGISTRO DISPON\u00cdVEL";
+                artigo.appendChild(selo);
+                lista.appendChild(artigo);
+            });
+
+            if (catalogo.tem_conteudo_exclusivo) {
+                const exclusivo = document.createElement("article");
+                exclusivo.className = "localidade-card localidade-card-exclusivo";
+                const seloExclusivo = document.createElement("span");
+                seloExclusivo.className = "universo-registro-bloqueado";
+                seloExclusivo.textContent = "ACESSO EXCLUSIVO";
+                const tituloExclusivo = document.createElement("h4");
+                tituloExclusivo.textContent = "CONTEÚDO SOB CLASSIFICAÇÃO";
+                const mensagemExclusiva = document.createElement("p");
+                mensagemExclusiva.textContent = "Este conteúdo está disponível somente para membros autorizados.";
+                exclusivo.append(seloExclusivo, tituloExclusivo, mensagemExclusiva);
+                lista.appendChild(exclusivo);
+            }
+
+            if (!catalogo.registros.length && !catalogo.tem_conteudo_exclusivo) {
+                const vazio = document.createElement("div");
+                vazio.className = "universo-registros-vazio";
+                vazio.innerHTML = "<span>REGISTROS NÃO DISPONÍVEIS</span><p></p>";
+                vazio.querySelector("p").textContent = "Novas informações serão adicionadas ao arquivo em futuras investigações.";
+                lista.appendChild(vazio);
+            }
+        } else if (catalogo.slug === "entidades") {
+            lista.className = "universo-entidades-lista";
+
+            function abrirPainelEntidade(conteudo) {
+                const painel = document.createElement("section");
+                painel.className = "entidade-painel-relatorio";
+                const voltarRelatorio = document.createElement("button");
+                voltarRelatorio.type = "button";
+                voltarRelatorio.className = "entidade-voltar-catalogo";
+                voltarRelatorio.textContent = "← VOLTAR AO CATÁLOGO";
+                voltarRelatorio.addEventListener("click", () => {
+                    painel.remove();
+                    lista.hidden = false;
+                });
+                painel.append(voltarRelatorio, conteudo);
+                lista.hidden = true;
+                exploracaoUniverso.appendChild(painel);
+            }
+
+            catalogo.registros.forEach(registro => {
+                if (!registro.ficha_disponivel) {
+                    const artigo = document.createElement("article");
+                    artigo.className = "entidade-registro entidade-registro-indefinido";
+                    const evidencia = document.createElement("div");
+                    evidencia.className = "entidade-evidencia entidade-evidencia-comprometida";
+                    evidencia.setAttribute("aria-hidden", "true");
+                    const sinal = document.createElement("span");
+                    sinal.textContent = "SINAL";
+                    evidencia.appendChild(sinal);
+
+                    const informacoes = document.createElement("div");
+                    informacoes.className = "entidade-resumo";
+                    const codigo = document.createElement("span");
+                    codigo.className = "entidade-codigo";
+                    codigo.textContent = "CÓDIGO: INDISPONÍVEL";
+                    const identificacao = document.createElement("h4");
+                    identificacao.textContent = "REGISTRO NÃO IDENTIFICADO";
+                    const abrirRelatorio = document.createElement("button");
+                    abrirRelatorio.type = "button";
+                    abrirRelatorio.className = "entidade-abrir-relatorio";
+                    abrirRelatorio.textContent = "ABRIR RELATÓRIO";
+                    abrirRelatorio.addEventListener("click", () => {
+                        const relatorio = document.createElement("div");
+                        relatorio.className = "entidade-relatorio-comprometido";
+                        const cabecalho = document.createElement("span");
+                        cabecalho.textContent = "ARQUIVO DE INVESTIGAÇÃO // SINAL PERDIDO";
+                        const titulo = document.createElement("h4");
+                        titulo.textContent = "RELATÓRIO COMPROMETIDO";
+                        const quadro = document.createElement("div");
+                        quadro.className = "entidade-evidencia-corrompida";
+                        quadro.setAttribute("aria-hidden", "true");
+                        const ruido = document.createElement("span");
+                        ruido.textContent = "▓▒░ // 0x00 // ░▒▓";
+                        const mensagem = document.createElement("p");
+                        mensagem.textContent = "DADOS DO RELATÓRIO INDISPONÍVEIS";
+                        quadro.appendChild(ruido);
+                        relatorio.append(cabecalho, titulo, quadro, mensagem);
+                        abrirPainelEntidade(relatorio);
+                    });
+                    informacoes.append(codigo, identificacao, abrirRelatorio);
+                    artigo.append(evidencia, informacoes);
+                    lista.appendChild(artigo);
+                    return;
+                }
+
+                const artigo = document.createElement("article");
+                artigo.className = "entidade-registro";
+                const evidencia = document.createElement("div");
+                evidencia.className = "entidade-evidencia";
+                if (registro.imagem_url) {
+                    const imagem = document.createElement("img");
+                    imagem.src = registro.imagem_url;
+                    imagem.alt = registro.imagem_alt;
+                    imagem.loading = "lazy";
+                    imagem.decoding = "async";
+                    evidencia.appendChild(imagem);
+                } else {
+                    const semEvidencia = document.createElement("span");
+                    semEvidencia.textContent = "EVIDÊNCIA VISUAL NÃO DISPONÍVEL";
+                    evidencia.appendChild(semEvidencia);
+                }
+
+                const informacoes = document.createElement("div");
+                informacoes.className = "entidade-resumo";
+                const codigo = document.createElement("span");
+                codigo.className = "entidade-codigo";
+                codigo.textContent = registro.codigo_catalogacao
+                    ? "CÓDIGO: " + registro.codigo_catalogacao
+                    : "CÓDIGO NÃO ATRIBUÍDO";
+                const nome = document.createElement("h4");
+                nome.textContent = registro.nome;
+                informacoes.append(nome, codigo);
+
+                registro.informacoes_tecnicas.slice(0, 2).forEach(atributo => {
+                    const linha = document.createElement("p");
+                    linha.className = "entidade-dado-resumo";
+                    const rotulo = document.createElement("strong");
+                    rotulo.textContent = atributo.campo + ": ";
+                    const valor = document.createElement("span");
+                    valor.textContent = atributo.valor;
+                    linha.append(rotulo, valor);
+                    informacoes.appendChild(linha);
+                });
+
+                const situacao = document.createElement("span");
+                situacao.className = "entidade-status-registro";
+                situacao.textContent = "IDENTIFICADO";
+                informacoes.appendChild(situacao);
+
+                const abrirRelatorio = document.createElement("button");
+                abrirRelatorio.type = "button";
+                abrirRelatorio.className = "entidade-abrir-relatorio";
+                abrirRelatorio.textContent = "CONSULTAR RELATÓRIO";
+                abrirRelatorio.addEventListener("click", () => {
+                    const relatorio = document.createElement("article");
+                    relatorio.className = "entidade-relatorio";
+                    const cabecalho = document.createElement("header");
+                    cabecalho.className = "entidade-relatorio-cabecalho";
+                    const etiqueta = document.createElement("span");
+                    etiqueta.textContent = "RELATÓRIO DE ENTIDADE";
+                    const codigoRelatorio = document.createElement("span");
+                    codigoRelatorio.className = "entidade-codigo";
+                    codigoRelatorio.textContent = registro.codigo_catalogacao
+                        ? "CATALOGAÇÃO: " + registro.codigo_catalogacao
+                        : "CATALOGAÇÃO: NÃO ATRIBUÍDA";
+                    const nomeRelatorio = document.createElement("h4");
+                    nomeRelatorio.textContent = registro.nome;
+                    cabecalho.append(etiqueta, codigoRelatorio, nomeRelatorio);
+                    relatorio.appendChild(cabecalho);
+
+                    const evidenciaRelatorio = document.createElement("div");
+                    evidenciaRelatorio.className = "entidade-evidencia-relatorio";
+                    if (registro.imagem_url) {
+                        const imagem = document.createElement("img");
+                        imagem.src = registro.imagem_url;
+                        imagem.alt = registro.imagem_alt;
+                        imagem.decoding = "async";
+                        evidenciaRelatorio.appendChild(imagem);
+                    } else {
+                        const semEvidencia = document.createElement("span");
+                        semEvidencia.textContent = "EVIDÊNCIA VISUAL NÃO DISPONÍVEL";
+                        evidenciaRelatorio.appendChild(semEvidencia);
+                    }
+                    relatorio.appendChild(evidenciaRelatorio);
+
+                    if (registro.informacoes_tecnicas.length) {
+                        const secaoAtributos = document.createElement("section");
+                        secaoAtributos.className = "entidade-atributos-relatorio";
+                        const tituloAtributos = document.createElement("h5");
+                        tituloAtributos.textContent = "DADOS TÉCNICOS";
+                        const listaAtributos = document.createElement("dl");
+                        registro.informacoes_tecnicas.forEach(atributo => {
+                            const campo = document.createElement("dt");
+                            campo.textContent = atributo.campo;
+                            const valor = document.createElement("dd");
+                            valor.textContent = atributo.valor;
+                            listaAtributos.append(campo, valor);
+                        });
+                        secaoAtributos.append(tituloAtributos, listaAtributos);
+                        relatorio.appendChild(secaoAtributos);
+                    }
+
+                    if (registro.descricao) {
+                        const descricao = document.createElement("p");
+                        descricao.className = "entidade-descricao-relatorio";
+                        descricao.textContent = registro.descricao;
+                        relatorio.appendChild(descricao);
+                    }
+
+                    if (registro.documentos.length) {
+                        const secaoDocumentos = document.createElement("section");
+                        secaoDocumentos.className = "entidade-documentos-relatorio";
+                        const tituloDocumentos = document.createElement("h5");
+                        tituloDocumentos.textContent = "DOCUMENTOS RELACIONADOS";
+                        secaoDocumentos.appendChild(tituloDocumentos);
+                        registro.documentos.forEach(documento => {
+                            const abrirDocumento = document.createElement("button");
+                            abrirDocumento.type = "button";
+                            abrirDocumento.className = "entidade-documento";
+                            abrirDocumento.dataset.documento = documento.id;
+                            abrirDocumento.textContent = documento.titulo;
+                            secaoDocumentos.appendChild(abrirDocumento);
+                        });
+                        relatorio.appendChild(secaoDocumentos);
+                    }
+                    abrirPainelEntidade(relatorio);
+                });
+                informacoes.appendChild(abrirRelatorio);
+                artigo.append(evidencia, informacoes);
+                lista.appendChild(artigo);
+            });
+
+            if (catalogo.tem_conteudo_exclusivo) {
+                const exclusivo = document.createElement("article");
+                exclusivo.className = "entidade-acesso-exclusivo";
+                const marcador = document.createElement("span");
+                marcador.textContent = "ACESSO EXCLUSIVO";
+                const mensagem = document.createElement("p");
+                mensagem.textContent = "Há registros reservados a membros autorizados.";
+                exclusivo.append(marcador, mensagem);
+                lista.appendChild(exclusivo);
+            }
+
+            if (!catalogo.registros.length && !catalogo.tem_conteudo_exclusivo) {
+                const vazio = document.createElement("div");
+                vazio.className = "entidade-catalogo-vazio";
+                vazio.textContent = "NENHUM REGISTRO DISPONÍVEL PARA CONSULTA";
+                lista.appendChild(vazio);
+            }
+        } else {
+            lista.className = "universo-registros";
+            lista.style.display = "grid";
+            lista.style.gridTemplateColumns = "1fr";
+            if (catalogo.registros.length) {
+                catalogo.registros.forEach(registro => {
+                    const artigo = document.createElement("article");
+                    artigo.className = "universo-registro universo-registro-" + registro.tipo;
+                    artigo.innerHTML = "<div class=\"universo-registro-imagem\"><span>REGISTRO VISUAL PENDENTE</span></div><span class=\"universo-registro-status\"></span><h4></h4><p></p><span></span>";
+                    artigo.querySelector(".universo-registro-status").textContent = registro.status;
+                    artigo.querySelector("h4").textContent = registro.nome;
+                    artigo.querySelector("p").textContent = registro.descricao || (
+                        registro.tipo === "restrito"
+                            ? "Este registro encontra-se sob classifica\u00e7\u00e3o. Assine para obter acesso antecipado a novas investiga\u00e7\u00f5es."
+                            : "Registro dispon\u00edvel para consulta."
+                    );
+                    const selo = artigo.lastElementChild;
+                    selo.className = registro.tipo === "restrito"
+                        ? "universo-registro-bloqueado"
+                        : "universo-registro-disponivel";
+                    selo.textContent = registro.tipo === "restrito"
+                        ? "ACESSO EXCLUSIVO"
+                        : "REGISTRO DISPON\u00cdVEL \u2192";
+                    lista.appendChild(artigo);
+                });
+            } else {
+                const vazio = document.createElement("div");
+                vazio.className = "universo-registros-vazio";
+                vazio.innerHTML = "<span>REGISTROS N\u00c3O DISPON\u00cdVEIS</span><p></p>";
+                vazio.querySelector("p").textContent = "Novas informa\u00e7\u00f5es ser\u00e3o adicionadas ao arquivo em futuras investiga\u00e7\u00f5es.";
+                lista.appendChild(vazio);
+            }
         }
-    </div>
-`;
+        exploracaoUniverso.appendChild(lista);
         exploracaoUniverso.hidden = false;
-        exploracaoUniverso.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
+        exploracaoUniverso.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        voltar.addEventListener("click", function () {
+            exploracaoUniverso.hidden = true;
+            const posicao = document.querySelector(".universo-catalogo")
+                .getBoundingClientRect().top + window.scrollY - 180;
+            window.scrollTo({ top: posicao, behavior: "smooth" });
         });
-
-document.getElementById("universo-voltar").addEventListener("click", function () {
-    exploracaoUniverso.hidden = true;
-
-    const posicao = document.querySelector(".universo-catalogo")
-        .getBoundingClientRect().top + window.scrollY - 180;
-
-    window.scrollTo({
-        top: posicao,
-        behavior: "smooth"
-    });
-});
-
     });
 });
 

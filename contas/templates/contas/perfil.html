@@ -1,0 +1,98 @@
+{% extends "contas/base.html" %}
+
+{% block title %}Meu perfil{% endblock %}
+
+{% block content %}
+<section class="perfil-cabecalho">
+    <p class="contas-eyebrow">REGISTRO DE MEMBRO</p>
+    <h1>Olá, {{ form.instance.nome_publico|default:membro.username }}</h1>
+    <p class="contas-intro">Este espaço reúne os dados do seu perfil, seu histórico e o progresso de leitura.</p>
+</section>
+
+<div class="perfil-grade">
+    <section class="contas-card">
+        <h2>Dados da conta</h2>
+        <dl class="dados-conta">
+            <div><dt>Usuário</dt><dd>{{ membro.username }}</dd></div>
+            <div><dt>E-mail</dt><dd>{{ membro.email|default:"Não informado" }}</dd></div>
+        </dl>
+        <h2>Perfil de leitor</h2>
+        <form method="post" class="contas-form" novalidate>
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="campo-conta{% if field.errors %} campo-invalido{% endif %}">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% if field.errors %}<div class="campo-erros">{{ field.errors }}</div>{% endif %}
+                </div>
+            {% endfor %}
+            <button class="contas-botao" type="submit">SALVAR PERFIL</button>
+        </form>
+    </section>
+
+    <div class="perfil-leituras">
+        <section class="contas-card">
+            <h2>Progresso de leitura</h2>
+            {% if progressos %}
+                <ul class="lista-leituras">
+                    {% for progresso in progressos %}
+                    <li>
+                        <div><strong>{{ progresso.capitulo.titulo }}</strong><span>{{ progresso.percentual|floatformat:0 }}%</span></div>
+                        <progress max="100" value="{{ progresso.percentual }}">{{ progresso.percentual }}%</progress>
+                        <a href="/?capitulo={{ progresso.capitulo_id }}">CONTINUAR LEITURA &rarr;</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="estado-vazio">Seu progresso aparecerá aqui conforme você lê os capítulos.</p>
+            {% endif %}
+        </section>
+
+        <section class="contas-card">
+            <h2>Capítulos favoritos</h2>
+            {% if favoritos %}
+                <ul class="lista-favoritos">
+                    {% for favorito in favoritos %}
+                    <li>
+                        <div class="favorito-informacao">
+                            <strong>{{ favorito.capitulo.titulo }}</strong>
+                            <span>CAPÍTULO {{ favorito.capitulo.numero|stringformat:"02d" }} · {{ favorito.capitulo.get_formato_display|upper }}</span>
+                        </div>
+                        <div class="favorito-acoes">
+                            {% if favorito.pode_abrir %}
+                            <a href="/?capitulo={{ favorito.capitulo_id }}">ABRIR &rarr;</a>
+                            {% else %}
+                            <span class="favorito-indisponivel">INDISPONÍVEL</span>
+                            {% endif %}
+                            <form method="post" action="{% url 'contas:remover_favorito' favorito.capitulo_id %}">
+                                {% csrf_token %}
+                                <button type="submit">REMOVER</button>
+                            </form>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="estado-vazio">Os capítulos que você favoritar aparecerão aqui.</p>
+            {% endif %}
+        </section>
+
+        <section class="contas-card">
+            <h2>Histórico de leitura</h2>
+            {% if historico %}
+                <ul class="lista-historico">
+                    {% for registro in historico %}
+                    <li>
+                        <a href="/?capitulo={{ registro.capitulo_id }}">{{ registro.capitulo.titulo }}</a>
+                        {% if registro.percentual_leitura != None %}<span>{{ registro.percentual_leitura|floatformat:0 }}%</span>{% endif %}
+                        <time datetime="{{ registro.consultado_em|date:'c' }}">{{ registro.consultado_em|date:'d/m/Y H:i' }}</time>
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="estado-vazio">Os capítulos que você abrir aparecerão aqui.</p>
+            {% endif %}
+        </section>
+    </div>
+</div>
+{% endblock %}

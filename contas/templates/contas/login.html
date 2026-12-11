@@ -1,0 +1,27 @@
+{% extends "contas/base.html" %}
+
+{% block title %}Entrar{% endblock %}
+
+{% block content %}
+<section class="contas-card contas-card-form">
+    <p class="contas-eyebrow">ACESSO À ILHA</p>
+    <h1>Entrar</h1>
+    <p class="contas-intro">Acesse seu perfil de leitor.</p>
+
+    <form method="post" class="contas-form" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {% if form.non_field_errors %}<div class="contas-erros">{{ form.non_field_errors }}</div>{% endif %}
+        {% for field in form %}
+            <div class="campo-conta{% if field.errors %} campo-invalido{% endif %}">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}<div class="campo-erros">{{ field.errors }}</div>{% endif %}
+            </div>
+        {% endfor %}
+        <button class="contas-botao" type="submit">ENTRAR</button>
+    </form>
+
+    <p class="contas-alternativa">Ainda não tem uma conta? <a href="{% url 'contas:cadastro' %}">Cadastre-se</a></p>
+</section>
+{% endblock %}

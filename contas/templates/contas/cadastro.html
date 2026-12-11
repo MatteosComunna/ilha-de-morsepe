@@ -1,0 +1,27 @@
+{% extends "contas/base.html" %}
+
+{% block title %}Criar conta{% endblock %}
+
+{% block content %}
+<section class="contas-card contas-card-form">
+    <p class="contas-eyebrow">ACESSO À ILHA</p>
+    <h1>Criar conta</h1>
+    <p class="contas-intro">Crie seu perfil de leitor para acompanhar sua jornada pela Ilha de Morsépe.</p>
+
+    <form method="post" class="contas-form" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="contas-erros">{{ form.non_field_errors }}</div>{% endif %}
+        {% for field in form %}
+            <div class="campo-conta{% if field.errors %} campo-invalido{% endif %}">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.help_text %}<div class="campo-ajuda">{{ field.help_text }}</div>{% endif %}
+                {% if field.errors %}<div class="campo-erros">{{ field.errors }}</div>{% endif %}
+            </div>
+        {% endfor %}
+        <button class="contas-botao" type="submit">CRIAR CONTA</button>
+    </form>
+
+    <p class="contas-alternativa">Já tem uma conta? <a href="{% url 'contas:login' %}">Entrar</a></p>
+</section>
+{% endblock %}

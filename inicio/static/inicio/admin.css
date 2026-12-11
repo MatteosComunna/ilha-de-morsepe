@@ -1,0 +1,288 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+
+/* Django Admin 6.1 theme variables. Keep every native admin component intact. */
+:root,
+html[data-theme="light"],
+html[data-theme="dark"],
+html[data-theme="auto"] {
+    color-scheme: dark;
+    --primary: #171719;
+    --secondary: #242326;
+    --accent: #c0787b;
+    --primary-fg: #f3eee7;
+    --body-fg: #e8e2da;
+    --body-bg: #101012;
+    --body-quiet-color: #aaa3a0;
+    --body-medium-color: #c9c1bb;
+    --body-loud-color: #fffaf3;
+    --header-color: #f4eee8;
+    --header-branding-color: #d99a9d;
+    --header-bg: #171719;
+    --header-link-color: #f4eee8;
+    --breadcrumbs-fg: #e0d6d1;
+    --breadcrumbs-link-fg: #fffaf3;
+    --breadcrumbs-bg: #52272b;
+    --link-fg: #d48c90;
+    --link-hover-color: #f0b8bb;
+    --link-selected-fg: #e3a4a7;
+    --hairline-color: #343236;
+    --border-color: #494449;
+    --error-fg: #ff9b9b;
+    --message-debug-bg: #242326;
+    --message-info-bg: #1d3037;
+    --message-success-bg: #203328;
+    --message-warning-bg: #44361d;
+    --message-error-bg: #482326;
+    --darkened-bg: #19191c;
+    --selected-bg: #30272b;
+    --selected-row: #35272a;
+    --button-fg: #fffaf3;
+    --button-bg: #672f35;
+    --button-hover-bg: #813c43;
+    --default-button-bg: #762f37;
+    --default-button-hover-bg: #91404a;
+    --close-button-bg: #414044;
+    --close-button-hover-bg: #555258;
+    --delete-button-bg: #792b32;
+    --delete-button-hover-bg: #963640;
+    --object-tools-fg: var(--button-fg);
+    --object-tools-bg: #672f35;
+    --object-tools-hover-bg: #813c43;
+    --font-family-primary: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-family-monospace: ui-monospace, "Cascadia Mono", "Courier New", monospace;
+}
+
+body,
+input,
+textarea,
+select,
+button {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+h1, h2, h3, h4, #site-name, .module caption, .inline-group h2 {
+    font-family: "Cinzel", Georgia, "Times New Roman", serif;
+    letter-spacing: 0.025em;
+}
+
+body {
+    line-height: 1.55;
+}
+
+#header {
+    min-height: 64px;
+    padding: 0 24px;
+    border-bottom: 1px solid #3c3033;
+}
+
+#site-name {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
+
+#site-name a,
+#site-name a:link,
+#site-name a:visited {
+    color: var(--header-branding-color);
+}
+
+#user-tools {
+    line-height: 1.8;
+}
+
+.breadcrumbs {
+    padding: 12px 24px;
+}
+
+#content,
+#content-main,
+#content-related {
+    box-sizing: border-box;
+}
+
+#content {
+    padding: 26px 30px;
+}
+
+#content h1 {
+    margin: 0 0 22px;
+    color: var(--body-loud-color);
+    font-size: 1.65rem;
+}
+
+.module,
+#changelist,
+#changelist-filter,
+.inline-group,
+.dashboard .module {
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: #151517;
+    box-shadow: 0 5px 18px rgb(0 0 0 / 14%);
+}
+
+.module caption,
+.module h2,
+.inline-group h2 {
+    padding: 13px 16px;
+    background: #272326;
+    color: #f0e6df;
+    font-size: 1rem;
+}
+
+table thead th,
+.module table th {
+    background: #201f22;
+    color: #d9d0cb;
+}
+
+table tbody tr,
+.row1,
+.row2 {
+    background: #151517;
+}
+
+table tbody tr:hover,
+tr.selected {
+    background: #282326;
+}
+
+td, th {
+    padding: 10px 12px;
+    border-bottom-color: var(--hairline-color);
+}
+
+#changelist-filter {
+    border-radius: 8px;
+}
+
+#changelist-filter h2,
+#changelist-filter h3 {
+    color: #f0e6df;
+}
+
+#changelist-filter li.selected a {
+    color: #f0b8bb;
+}
+
+.form-row,
+.field-box,
+.aligned .form-row {
+    padding: 14px 16px;
+    border-bottom-color: var(--hairline-color);
+}
+
+fieldset,
+.module.aligned {
+    border-color: var(--border-color);
+}
+
+label,
+.form-row label {
+    color: #e1d9d3;
+    font-weight: 600;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+textarea,
+select,
+.vTextField,
+.vLargeTextField {
+    box-sizing: border-box;
+    min-height: 38px;
+    padding: 8px 10px;
+    border: 1px solid #51494d;
+    border-radius: 5px;
+    background: #0f0f11;
+    color: #f0e9e2;
+}
+
+textarea,
+.vLargeTextField {
+    min-height: 110px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #bd7379;
+    outline: 2px solid rgb(189 115 121 / 24%);
+    outline-offset: 1px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: #9e4d55;
+}
+
+button,
+input[type="submit"],
+input[type="button"],
+.button,
+a.button,
+.submit-row input,
+.object-tools a {
+    min-height: 36px;
+    padding: 8px 13px;
+    border: 0;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.submit-row {
+    padding: 14px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: #19181b;
+}
+
+.help,
+div.help,
+form .help,
+.helptext {
+    color: var(--body-quiet-color);
+}
+
+.errorlist,
+.errornote {
+    border-radius: 5px;
+}
+
+#login-form {
+    max-width: 440px;
+    margin: 40px auto;
+    padding: 24px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    background: #151517;
+}
+
+#login-form .form-row {
+    padding: 12px 0;
+}
+
+#login-form .submit-row {
+    margin: 18px 0 0;
+}
+
+@media (max-width: 767px) {
+    #header {
+        padding: 12px 16px;
+    }
+
+    #content {
+        padding: 20px 14px;
+    }
+
+    #changelist-filter {
+        margin: 16px 0;
+    }
+
+    .form-row,
+    .aligned .form-row {
+        padding: 12px;
+    }
+}

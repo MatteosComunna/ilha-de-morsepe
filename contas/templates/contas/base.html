@@ -1,0 +1,43 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Área de membros{% endblock %} | Ilha de Morsépe</title>
+    <link rel="icon" type="image/png" href="{% static 'ICON-LOGO.png' %}">
+    <link rel="stylesheet" href="{% static 'contas/contas.css' %}">
+</head>
+<body class="contas-page">
+    <header class="contas-header">
+        <a class="contas-brand" href="{% url 'home' %}">
+            <span>ILHA DE MORSÉPE</span>
+            <small>ÁREA DE MEMBROS</small>
+        </a>
+        <nav class="contas-nav" aria-label="Navegação da área de membros">
+            <a href="{% url 'home' %}">VOLTAR AO SITE</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'contas:perfil' %}">MEU PERFIL</a>
+                <form method="post" action="{% url 'contas:logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">SAIR</button>
+                </form>
+            {% else %}
+                <a href="{% url 'contas:login' %}">ENTRAR</a>
+                <a href="{% url 'contas:cadastro' %}">CADASTRAR</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="contas-main">
+        {% if messages %}
+            <div class="contas-mensagens" aria-live="polite">
+                {% for message in messages %}<p class="mensagem-{{ message.tags }}">{{ message }}</p>{% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="contas-footer">ILHA DE MORSÉPE <span>·</span> REGISTRO DE MEMBRO</footer>
+</body>
+</html>
