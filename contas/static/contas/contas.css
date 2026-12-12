@@ -3,11 +3,11 @@
 :root {
     color-scheme: dark;
     --contas-bg: #090909;
-    --contas-panel: #121111;
-    --contas-panel-soft: #191718;
+    --contas-panel: #111010;
+    --contas-panel-soft: #171515;
     --contas-text: #e5dfd0;
-    --contas-muted: #aaa49a;
-    --contas-border: #ffffff20;
+    --contas-muted: #89857d;
+    --contas-border: #ffffff18;
     --contas-wine: #762d32;
     --contas-wine-light: #a44c52;
 }
@@ -31,8 +31,13 @@ body.contas-page {
     align-items: center;
     justify-content: space-between;
     gap: 24px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     border-bottom: 1px solid var(--contas-border);
-    background: #0b0a0a;
+    background: rgba(10, 10, 10, .9);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
 }
 
 .contas-brand {
@@ -53,6 +58,13 @@ body.contas-page {
     text-decoration: none;
 }
 
+.contas-nav a,
+.contas-nav button {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+}
+
 .contas-brand small { color: #a65a5e; }
 
 .contas-nav {
@@ -66,13 +78,22 @@ body.contas-page {
 .contas-nav button:hover,
 .contas-alternativa a:hover { color: var(--contas-text); }
 
-.contas-nav form { margin: 0; }
+.contas-nav form { display: flex; margin: 0; }
 
 .contas-nav button {
     padding: 0;
     border: 0;
     background: none;
     cursor: pointer;
+}
+
+.contas-nav a:focus-visible,
+.contas-nav button:focus-visible,
+.contas-botao:focus-visible,
+.favorito-acoes a:focus-visible,
+.favorito-acoes button:focus-visible {
+    outline: 2px solid #c77b7b;
+    outline-offset: 3px;
 }
 
 .contas-main {
@@ -158,8 +179,20 @@ body.contas-page {
     box-shadow: 0 0 0 2px #762d3233;
 }
 
-.campo-ajuda { color: #88827a; font-size: 11px; line-height: 1.6; }
-.campo-erros, .contas-erros { color: #e8a3a3; font-size: 12px; line-height: 1.6; }
+.campo-ajuda { color: var(--contas-muted); font-size: 11px; line-height: 1.6; }
+.campo-ajuda ul { margin: 4px 0 0; padding-left: 18px; }
+.campo-ajuda li + li { margin-top: 4px; }
+.campo-erros,
+.contas-erros {
+    padding: 10px 12px;
+    border-left: 3px solid var(--contas-wine-light);
+    border-radius: 0 2px 2px 0;
+    background: #21191a;
+    color: #e8b5b2;
+    font-size: 12px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
 .campo-erros ul, .contas-erros ul { margin: 0; padding-left: 18px; }
 .campo-invalido input, .campo-invalido textarea { border-color: #a54b52; }
 
@@ -209,14 +242,155 @@ body.contas-page {
 .estado-vazio { margin: 0; color: var(--contas-muted); font-size: 13px; line-height: 1.8; }
 
 .contas-mensagens { margin-bottom: 20px; }
-.contas-mensagens p { margin: 0; padding: 12px 16px; border-left: 3px solid var(--contas-wine-light); background: #21191a; color: var(--contas-text); font-size: 13px; }
+.contas-mensagens p { margin: 0; padding: 12px 16px; border-left: 3px solid var(--contas-wine-light); background: #21191a; color: var(--contas-text); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.contas-mensagens .mensagem-error { color: #f0c2c2; }
 .contas-footer { padding: 22px; border-top: 1px solid var(--contas-border); color: #79736c; text-align: center; font-size: 9px; letter-spacing: 2px; }
 .contas-footer span { padding: 0 8px; color: var(--contas-wine-light); }
 
 @media (max-width: 720px) {
-    .contas-header { align-items: flex-start; flex-direction: column; }
-    .contas-nav { gap: 14px; }
-    .perfil-grade { grid-template-columns: 1fr; }
+    .contas-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px 5%;
+    }
+
+    .contas-nav {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+    }
+
+    .contas-nav a,
+    .contas-nav button {
+        min-height: 44px;
+        padding: 8px;
+    }
+
+    .contas-main {
+        width: 100%;
+        padding: 28px 5% 40px;
+    }
+
+    .contas-card {
+        min-width: 0;
+        padding: clamp(20px, 5vw, 26px);
+    }
+
+    .contas-card-form { width: 100%; }
+
+    .contas-page h1 {
+        font-size: clamp(28px, 8vw, 34px);
+        line-height: 1.18;
+        overflow-wrap: anywhere;
+    }
+
+    .contas-page h2 { line-height: 1.35; }
+
+    .contas-intro {
+        margin: 12px 0 22px;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .contas-form { gap: 16px; }
+    .campo-conta { min-width: 0; gap: 8px; }
+
+    .campo-conta input,
+    .campo-conta textarea {
+        min-width: 0;
+        min-height: 48px;
+        font-size: 16px;
+    }
+
+    .campo-conta textarea { min-height: 120px; }
+
+    .contas-botao {
+        width: 100%;
+        min-height: 48px;
+    }
+
+    .contas-alternativa { line-height: 1.6; }
+
+    .contas-mensagens p {
+        padding: 12px 14px;
+        font-size: 13px;
+    }
+
+    .perfil-cabecalho { margin-bottom: 22px; }
+
+    .perfil-grade {
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .perfil-leituras { min-width: 0; gap: 16px; }
+
+    .dados-conta { gap: 10px; margin-bottom: 24px; }
+
+    .dados-conta div {
+        min-width: 0;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+        padding-bottom: 10px;
+    }
+
+    .dados-conta dd { max-width: 100%; }
+
+    .lista-leituras li > div {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .lista-leituras strong,
+    .favorito-informacao strong {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .lista-leituras li > div span { margin-left: auto; }
+
+    .lista-historico li {
+        min-width: 0;
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .lista-historico li > a {
+        min-width: 0;
+        flex: 1 1 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .lista-historico time {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
     .lista-favoritos li { align-items: flex-start; flex-direction: column; }
-    .favorito-acoes { width: 100%; justify-content: flex-start; }
+
+    .favorito-acoes {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .favorito-acoes a,
+    .favorito-acoes button {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .estado-vazio { padding: 14px 0; line-height: 1.7; }
+
+    .contas-footer {
+        padding: 18px 5%;
+        line-height: 1.6;
+        letter-spacing: 1.2px;
+    }
 }

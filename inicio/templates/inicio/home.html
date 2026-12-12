@@ -12,9 +12,16 @@
 <body>
 
     <header>
-        <div class="logo">ILHA DE MORSÉPE</div>
+        <div class="logo">
+            <span>ILHA DE</span>
+            <strong>MORSÉPE</strong>
+        </div>
 
-        <nav>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+            EXPLORAR A OBRA
+        </button>
+
+        <nav id="primary-navigation" aria-label="Navegação principal">
             <a href="#obra">A OBRA</a>
             <a href="#universo">UNIVERSO</a>
             <a href="#capitulos">CAPÍTULOS</a>
@@ -23,24 +30,46 @@
             <a href="/contas/">ÁREA DO LEITOR</a>
         </nav>
     </header>
+    <div class="mobile-menu-backdrop" id="mobile-menu-backdrop" hidden></div>
 
     <main>
 
         <section class="hero" id="inicio">
             <p class="eyebrow">REGISTRO DE EXPEDIÇÃO — Nº 001</p>
 
-            <h1>ILHA DE<br>MORSÉPE</h1>
+            <h1>O QUE É<br>MORSÉPE?</h1>
 
             <p class="description">
-                Alguns lugares deveriam permanecer desconhecidos.
-                Algumas histórias nunca deveriam ser encontradas.
+                <strong>Ilha de Morsépe é um projeto autoral que reúne narrativa, ilustração e construção de um universo próprio.</strong>
+
+                Entre capítulos, personagens, entidades, localidades e registros, cada parte desse mundo ganha forma e passa a integrar um acervo em constante expansão.
+
+                Novos conteúdos, descobertas e formas de explorar esse universo ainda estão por vir.
+
+                Uma criação de Mattinmors.
             </p>
 
             <a href="#obra" class="explore">EXPLORAR A OBRA</a>
         </section>
 
-
 <section id="obra" class="obra-section">
+
+    <div class="obra-visual">
+
+        <div class="obra-visual-moldura">
+            <span class="visual-indice">FIG. 001</span>
+
+            <div class="visual-placeholder">
+                <span>ILUSTRAÇÃO</span>
+                <small>IMAGEM DO UNIVERSO DE MORSÉPE</small>
+            </div>
+
+            <span class="visual-legenda">
+                REGISTRO VISUAL — ARQUIVO ORIGINAL
+            </span>
+        </div>
+
+    </div>
 
     <div class="obra-cabecalho">
 
@@ -61,23 +90,6 @@
         <div class="obra-assinatura">
             <span>HORROR INVESTIGATIVO</span>
             <span>UNIVERSO ORIGINAL</span>
-        </div>
-
-    </div>
-
-    <div class="obra-visual">
-
-        <div class="obra-visual-moldura">
-            <span class="visual-indice">FIG. 001</span>
-
-            <div class="visual-placeholder">
-                <span>ILUSTRAÇÃO</span>
-                <small>IMAGEM DO UNIVERSO DE MORSÉPE</small>
-            </div>
-
-            <span class="visual-legenda">
-                REGISTRO VISUAL — ARQUIVO ORIGINAL
-            </span>
         </div>
 
     </div>
@@ -398,10 +410,10 @@
         {% for item in galeria_categorias %}
         <div class="galeria-categoria-conteudo" data-galeria-categoria="{{ item.categoria.slug }}" {% if not forloop.first %}hidden{% endif %}>
             {% if item.imagens %}
-            <div class="galeria-lista" style="display: flex; flex-direction: row; justify-content: flex-start; align-items: flex-start; gap: 15px;">
+            <div class="galeria-lista">
                 {% for registro in item.imagens %}
                 <div class="galeria-item">
-                    <img src="{{ registro.url }}" alt="{{ registro.imagem.texto_alternativo }}" data-registro="{{ registro.imagem.identificacao }}" data-titulo="{{ registro.imagem.titulo }}" data-descricao="{{ registro.imagem.descricao }}" style="height: 240px; object-fit: cover;">
+                    <img src="{{ registro.url }}" alt="{{ registro.imagem.texto_alternativo }}" data-registro="{{ registro.imagem.identificacao }}" data-titulo="{{ registro.imagem.titulo }}" data-descricao="{{ registro.imagem.descricao }}">
                 </div>
                 {% endfor %}
             </div>
@@ -446,6 +458,56 @@
 {{ catalogos_universo_json|json_script:"universo-data" }}
 <script type="module">
 document.addEventListener("DOMContentLoaded", function () {
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const primaryNavigation = document.getElementById("primary-navigation");
+    const menuBackdrop = document.getElementById("mobile-menu-backdrop");
+
+    function closeMobileMenu(restoreFocus) {
+        const wasOpen = primaryNavigation.classList.contains("is-open");
+        primaryNavigation.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuBackdrop.hidden = true;
+        if (wasOpen && restoreFocus) {
+            menuToggle.focus({ preventScroll: true });
+        }
+    }
+
+    menuToggle.addEventListener("click", function () {
+        if (primaryNavigation.classList.contains("is-open")) {
+            closeMobileMenu(false);
+            return;
+        }
+
+        menuBackdrop.hidden = false;
+        primaryNavigation.classList.add("is-open");
+        menuToggle.setAttribute("aria-expanded", "true");
+        const firstLink = primaryNavigation.querySelector("a");
+        if (firstLink) firstLink.focus({ preventScroll: true });
+    });
+
+    primaryNavigation.addEventListener("click", function (event) {
+        if (event.target.closest("a")) closeMobileMenu(true);
+    });
+
+    document.addEventListener("click", function (event) {
+        if (!primaryNavigation.classList.contains("is-open")) return;
+        if (primaryNavigation.contains(event.target) || menuToggle.contains(event.target)) return;
+        closeMobileMenu(false);
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && primaryNavigation.classList.contains("is-open")) {
+            event.preventDefault();
+            closeMobileMenu(true);
+        }
+    });
+
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 700 && primaryNavigation.classList.contains("is-open")) {
+            closeMobileMenu(false);
+        }
+    });
 
     // NAVEGAÇÃO DA BIBLIOTECA
 
@@ -893,8 +955,11 @@ document.addEventListener("DOMContentLoaded", function () {
         leitura.querySelector(".arquivo-voltar").addEventListener("click", () => {
             leitura.remove();
             mostrarCategoriaArquivo(categoriaArquivoAtual);
+            botao.focus({ preventScroll: true });
+            botao.scrollIntoView({ behavior: "instant", block: "center" });
         });
         conteudoArquivos.appendChild(leitura);
+        leitura.scrollIntoView({ behavior: "instant", block: "start" });
     });
 
     mostrarCategoriaArquivo(categoriaArquivoAtual);
@@ -1247,9 +1312,41 @@ cardsUniverso.forEach(card => {
             lista.appendChild(preparacao);
         } else if (catalogo.slug === "localidades") {
             lista.className = "universo-localidades-lista";
-            catalogo.registros.forEach(registro => {
+            catalogo.registros.forEach((registro, indice) => {
                 const artigo = document.createElement("article");
                 artigo.className = "localidade-card universo-registro universo-registro-" + registro.tipo;
+
+                const cabecalho = document.createElement("div");
+                cabecalho.className = "localidade-cabecalho";
+                if (registro.status) {
+                    const status = document.createElement("span");
+                    status.className = "universo-registro-status";
+                    status.textContent = registro.status;
+                    cabecalho.appendChild(status);
+                }
+
+                const nome = document.createElement("h4");
+                const alternador = document.createElement("button");
+                const detalhesId = "localidade-detalhes-" + indice;
+                alternador.type = "button";
+                alternador.className = "localidade-toggle";
+                alternador.setAttribute("aria-expanded", "false");
+                alternador.setAttribute("aria-controls", detalhesId);
+                const nomeLocalidade = document.createElement("span");
+                nomeLocalidade.textContent = registro.nome;
+                const indicador = document.createElement("span");
+                indicador.className = "localidade-toggle-indicador";
+                indicador.setAttribute("aria-hidden", "true");
+                indicador.textContent = "+";
+                alternador.append(nomeLocalidade, indicador);
+                nome.appendChild(alternador);
+                cabecalho.appendChild(nome);
+                artigo.appendChild(cabecalho);
+
+                const detalhes = document.createElement("div");
+                detalhes.className = "localidade-conteudo";
+                detalhes.id = detalhesId;
+                detalhes.hidden = true;
 
                 const imagem = document.createElement("div");
                 imagem.className = "localidade-imagem";
@@ -1265,23 +1362,12 @@ cardsUniverso.forEach(card => {
                     pendente.textContent = "REGISTRO VISUAL PENDENTE";
                     imagem.appendChild(pendente);
                 }
-                artigo.appendChild(imagem);
-
-                if (registro.status) {
-                    const status = document.createElement("span");
-                    status.className = "universo-registro-status";
-                    status.textContent = registro.status;
-                    artigo.appendChild(status);
-                }
-
-                const nome = document.createElement("h4");
-                nome.textContent = registro.nome;
-                artigo.appendChild(nome);
+                detalhes.appendChild(imagem);
 
                 if (registro.descricao) {
                     const descricao = document.createElement("p");
                     descricao.textContent = registro.descricao;
-                    artigo.appendChild(descricao);
+                    detalhes.appendChild(descricao);
                 }
 
                 if (registro.documentos.length) {
@@ -1299,7 +1385,7 @@ cardsUniverso.forEach(card => {
                         abrirDocumento.textContent = documento.titulo;
                         secaoDocumentos.appendChild(abrirDocumento);
                     });
-                    artigo.appendChild(secaoDocumentos);
+                    detalhes.appendChild(secaoDocumentos);
                 }
 
                 const selo = document.createElement("span");
@@ -1309,7 +1395,17 @@ cardsUniverso.forEach(card => {
                 selo.textContent = registro.tipo === "restrito"
                     ? "ACESSO RESTRITO"
                     : "REGISTRO DISPON\u00cdVEL";
-                artigo.appendChild(selo);
+                detalhes.appendChild(selo);
+                artigo.appendChild(detalhes);
+
+                alternador.addEventListener("click", function () {
+                    const expandido = alternador.getAttribute("aria-expanded") !== "true";
+                    alternador.setAttribute("aria-expanded", String(expandido));
+                    indicador.textContent = expandido ? "\u2212" : "+";
+                    detalhes.hidden = !expandido;
+                    artigo.classList.toggle("is-open", expandido);
+                });
+
                 lista.appendChild(artigo);
             });
 
