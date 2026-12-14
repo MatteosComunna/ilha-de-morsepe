@@ -6,8 +6,10 @@ from django.templatetags.static import static
 from django.shortcuts import render
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
+from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET
+from django.views.decorators.vary import vary_on_headers
 
 from .models import (
     CategoriaGaleria,
@@ -38,6 +40,8 @@ def _pode_ver_documento(documento, pode_ver_restritos):
         not _documento_restrito(documento) or pode_ver_restritos
     )
 
+@never_cache
+@vary_on_headers('Cookie')
 @ensure_csrf_cookie
 def home(request):
     pode_ver_restritos = _pode_ver_restritos(request.user)
@@ -77,7 +81,13 @@ def home(request):
                 for bloco in capitulo.blocos.all()
             ] if (
                 capitulo.nivel_acesso == Capitulo.NivelAcesso.DISPONIVEL
-                or pode_ver_restritos
+                or (
+                    pode_ver_restritos
+                    and not (
+                        capitulo.formato == Capitulo.Formato.LITERATURA
+                        and capitulo.numero == 9
+                    )
+                )
             ) else [],
             'restrito': capitulo.nivel_acesso == Capitulo.NivelAcesso.RESTRITO,
         }
@@ -128,8 +138,19 @@ def home(request):
         for imagem in categoria.imagens.filter(publicado=True).order_by('ordem', 'identificacao'):
             if imagem.nivel_acesso == ImagemGaleria.NivelAcesso.RESTRITO and not pode_ver_restritos:
                 continue
+            if (
+                imagem.nivel_acesso == ImagemGaleria.NivelAcesso.RESTRITO
+                and not imagem.imagem
+                and imagem.imagem_estatica
+            ):
+                continue
             url = reverse('imagem_galeria', kwargs={'pk': imagem.pk}) if imagem.imagem else (
-                static(imagem.imagem_estatica) if imagem.imagem_estatica else ''
+                static(imagem.imagem_estatica)
+                if (
+                    imagem.imagem_estatica
+                    and imagem.nivel_acesso == ImagemGaleria.NivelAcesso.DISPONIVEL
+                )
+                else ''
             )
             imagens.append({
                 'url': url,
@@ -429,3 +450,7 @@ def arquivo_privado_admin(request, name):
     resposta['Cache-Control'] = 'private, no-store'
     resposta['Vary'] = 'Cookie'
     return resposta
+
+
+def apoie(request):
+    return render(request, 'inicio/apoie.html')

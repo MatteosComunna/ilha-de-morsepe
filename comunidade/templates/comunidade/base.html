@@ -1,0 +1,52 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Comunidade{% endblock %} | Ilha de Morsépe</title>
+    <link rel="icon" type="image/png" href="{% static 'ICON-LOGO.png' %}">
+    <link rel="stylesheet" href="{% static 'contas/contas.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'comunidade/comunidade.css' %}">
+</head>
+<body class="contas-page comunidade-page">
+    <header class="comunidade-header">
+        <a class="comunidade-marca" href="{% url 'comunidade:feed' %}">Ilha de Morsépe</a>
+    </header>
+
+    <nav class="comunidade-nav" aria-label="Navegação da comunidade">
+        <a href="{% url 'comunidade:feed' %}"
+           title="Publicações"
+           {% if active_page == 'feed' %}aria-current="page"{% endif %}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16M4 12h16M4 18.5h16"/></svg>
+            <span>Publicações</span>
+        </a>
+        <a href="{% url 'comunidade:atividades' %}"
+           title="Atividades"
+           {% if active_page == 'activities' %}aria-current="page"{% endif %}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1m7.8 7.8L18 18m0-12-2.1 2.1m-7.8 7.8L6 18"/><circle cx="12" cy="12" r="4.25"/></svg>
+            <span>Atividades</span>
+        </a>
+        <a href="{% if user.is_authenticated %}{% url 'contas:perfil' %}{% else %}{% url 'contas:login' %}{% endif %}"
+           title="Conta">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 20c.5-3.3 2.7-5 6.5-5s6 1.7 6.5 5"/></svg>
+            <span>Conta</span>
+        </a>
+        <a href="{% if user.is_authenticated %}{% url 'comunidade:perfil_publico' user.username %}{% else %}{% url 'contas:login' %}{% endif %}"
+           title="Perfil"
+           {% if active_page == 'profile' %}aria-current="page"{% endif %}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.25"/><path d="M4.5 20c.6-3.8 3.1-5.8 7.5-5.8s6.9 2 7.5 5.8"/></svg>
+            <span>Perfil</span>
+        </a>
+    </nav>
+
+    <main class="comunidade-main">
+        {% if messages %}
+            <div class="contas-mensagens comunidade-mensagens" aria-live="polite">
+                {% for message in messages %}<p class="mensagem-{{ message.tags }}">{{ message }}</p>{% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

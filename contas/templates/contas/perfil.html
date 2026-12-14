@@ -4,8 +4,14 @@
 
 {% block content %}
 <section class="perfil-cabecalho">
+    <nav class="contas-nav" aria-label="Navegação do perfil">
+        <a href="{% url 'home' %}">VOLTAR AO SITE</a>
+    </nav>
     <p class="contas-eyebrow">REGISTRO DE MEMBRO</p>
-    <h1>Olá, {{ form.instance.nome_publico|default:membro.username }}</h1>
+    <div class="perfil-identificacao">
+        <h1>Olá, {{ form.instance.nome_publico|default:membro.username }}</h1>
+        {% if apoiador_ativo %}<span class="distintivo-apoiador">APOIADOR</span>{% endif %}
+    </div>
     <p class="contas-intro">Este espaço reúne os dados do seu perfil, seu histórico e o progresso de leitura.</p>
 </section>
 

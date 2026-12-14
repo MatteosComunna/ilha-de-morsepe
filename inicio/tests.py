@@ -7,9 +7,11 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 from django.urls import reverse
 
+from .admin import ImagemGaleriaAdminForm
 from .models import (
     AtributoEntidade,
     AtributoPersonagem,
+    BlocoCapitulo,
     CategoriaGaleria,
     CategoriaUniverso,
     Capitulo,
@@ -17,6 +19,15 @@ from .models import (
     ImagemGaleria,
     RegistroUniverso,
 )
+
+
+class HomeCachePolicyTests(TestCase):
+    def test_home_personalizada_nao_pode_ser_armazenada_em_cache_compartilhado(self):
+        response = self.client.get(reverse('home'))
+
+        self.assertIn('private', response['Cache-Control'].lower())
+        self.assertIn('no-store', response['Cache-Control'].lower())
+        self.assertIn('cookie', response['Vary'].lower())
 
 
 class ArquivosTests(TestCase):
@@ -95,7 +106,7 @@ class FixturePublicoTests(TestCase):
 
 
 class CapituloRetidoDaPublicacaoTests(TestCase):
-    def test_capitulo_temporariamente_retido_nao_e_enviado_a_visitantes(self):
+    def test_capitulo_oito_volta_a_aparecer_na_publicacao(self):
         capitulo = Capitulo.objects.filter(
             formato=Capitulo.Formato.LITERATURA,
             numero=8,
@@ -112,11 +123,53 @@ class CapituloRetidoDaPublicacaoTests(TestCase):
         response = self.client.get('/')
 
         self.assertEqual(response.status_code, 200)
-        self.assertNotIn(
+        self.assertIn(
             capitulo.pk,
             [item['id'] for item in response.context['capitulos_json']],
         )
-        self.assertNotContains(response, capitulo.titulo)
+        self.assertContains(response, capitulo.titulo)
+
+    def test_capitulo_nove_restrito_aparece_com_selo_sem_entregar_blocos(self):
+        capitulo = Capitulo.objects.create(
+            formato=Capitulo.Formato.LITERATURA,
+            numero=9,
+            titulo='Capítulo nove exclusivo',
+            resumo='Resumo público do capítulo nove.',
+            publicado=True,
+            nivel_acesso=Capitulo.NivelAcesso.RESTRITO,
+            ordem=9,
+        )
+        texto_privado = 'Texto privado que não pode aparecer na resposta inicial.'
+        BlocoCapitulo.objects.create(
+            capitulo=capitulo,
+            ordem=1,
+            tipo=BlocoCapitulo.Tipo.PARAGRAFO,
+            texto=texto_privado,
+        )
+
+        response = self.client.get('/')
+        dados = next(
+            item for item in response.context['capitulos_json']
+            if item['id'] == capitulo.pk
+        )
+
+        self.assertTrue(dados['restrito'])
+        self.assertEqual(dados['blocos'], [])
+        self.assertContains(response, 'CONTEÚDO EXCLUSIVO PARA ASSINANTES')
+        self.assertNotContains(response, texto_privado)
+
+        administrador = User.objects.create_user(
+            username='administrador-capitulo-nove',
+            is_staff=True,
+        )
+        self.client.force_login(administrador)
+        resposta_administrador = self.client.get('/')
+        dados_administrador = next(
+            item for item in resposta_administrador.context['capitulos_json']
+            if item['id'] == capitulo.pk
+        )
+        self.assertEqual(dados_administrador['blocos'], [])
+        self.assertNotContains(resposta_administrador, texto_privado)
 
 
 class ImagensGaleriaPersistentesTests(TestCase):
@@ -150,12 +203,88 @@ class ImagensGaleriaPersistentesTests(TestCase):
 
         pagina = self.client.get('/')
         resposta_imagem = self.client.get(reverse('imagem_galeria', args=[imagem.pk]))
+        resposta_arquivo_privado = self.client.get(imagem.imagem.url)
 
         self.assertEqual(pagina.status_code, 200)
         self.assertEqual(resposta_imagem.status_code, 200)
+        self.assertEqual(resposta_arquivo_privado.status_code, 404)
         resposta_imagem.close()
         dados_galeria = str(pagina.context['galeria_json'])
         self.assertIn(reverse('imagem_galeria', args=[imagem.pk]), dados_galeria)
+
+        staff = User.objects.create_user(username='staff-imagem-publica', is_staff=True)
+        self.client.force_login(staff)
+        resposta_staff = self.client.get(imagem.imagem.url)
+        self.assertEqual(resposta_staff.status_code, 200)
+        resposta_staff.close()
+
+    def test_imagem_estatica_publica_preserva_url_publica(self):
+        imagem = ImagemGaleria.objects.create(
+            categoria=self.categoria,
+            texto_alternativo='Imagem pública',
+            identificacao='IMG-ESTATICA-PUBLICA',
+            titulo='Imagem estática pública',
+            imagem_estatica='inicio/galeria/imagem-publica.jpg',
+            publicado=True,
+        )
+
+        resposta = self.client.get(reverse('home'))
+        categoria = next(
+            item for item in resposta.context['galeria_json']
+            if item['slug'] == self.categoria.slug
+        )
+
+        self.assertEqual(
+            categoria['imagens'][0]['url'],
+            '/static/inicio/galeria/imagem-publica.jpg',
+        )
+        self.assertEqual(categoria['imagens'][0]['titulo'], imagem.titulo)
+
+    def test_imagem_estatica_restrita_nao_e_emitida_na_home(self):
+        imagem = ImagemGaleria.objects.create(
+            categoria=self.categoria,
+            texto_alternativo='Imagem restrita',
+            identificacao='IMG-ESTATICA-RESTRITA',
+            titulo='Imagem estática restrita',
+            nivel_acesso=ImagemGaleria.NivelAcesso.RESTRITO,
+            imagem_estatica='inicio/galeria/imagem-restrita.jpg',
+            publicado=True,
+        )
+        membro = User.objects.create_user(username='membro-imagem-estatica')
+        grupo, _ = Group.objects.get_or_create(name='assinantes')
+        membro.groups.add(grupo)
+        self.client.force_login(membro)
+
+        resposta = self.client.get(reverse('home'))
+        categoria = next(
+            item for item in resposta.context['galeria_json']
+            if item['slug'] == self.categoria.slug
+        )
+
+        self.assertEqual(categoria['imagens'], [])
+        self.assertNotIn(imagem.imagem_estatica, str(resposta.context['galeria_json']))
+
+    def test_admin_rejeita_imagem_estatica_restrita_e_aceita_publica(self):
+        dados = {
+            'categoria': str(self.categoria.pk),
+            'imagem': '',
+            'imagem_estatica': 'inicio/galeria/imagem.jpg',
+            'texto_alternativo': 'Imagem de teste',
+            'identificacao': 'IMG-ADMIN',
+            'titulo': 'Imagem de teste',
+            'descricao': '',
+            'nivel_acesso': ImagemGaleria.NivelAcesso.RESTRITO,
+            'publicado': 'on',
+            'ordem': '0',
+        }
+
+        form_restrita = ImagemGaleriaAdminForm(data=dados)
+        self.assertFalse(form_restrita.is_valid())
+        self.assertIn('imagem_estatica', form_restrita.errors)
+
+        dados['nivel_acesso'] = ImagemGaleria.NivelAcesso.DISPONIVEL
+        form_publica = ImagemGaleriaAdminForm(data=dados)
+        self.assertTrue(form_publica.is_valid(), form_publica.errors)
 
     def test_imagem_restrita_exige_autorizacao_no_servidor(self):
         imagem = self.criar_imagem(
@@ -164,15 +293,19 @@ class ImagensGaleriaPersistentesTests(TestCase):
 
         pagina_visitante = self.client.get('/')
         resposta_visitante = self.client.get(reverse('imagem_galeria', args=[imagem.pk]))
+        resposta_arquivo_visitante = self.client.get(imagem.imagem.url)
         self.assertNotIn(str(imagem.pk), str(pagina_visitante.context['galeria_json']))
         self.assertEqual(resposta_visitante.status_code, 404)
+        self.assertEqual(resposta_arquivo_visitante.status_code, 404)
 
         membro = User.objects.create_user(username='assinante-imagem-teste')
         grupo, _ = Group.objects.get_or_create(name='assinantes')
         membro.groups.add(grupo)
         self.client.force_login(membro)
         resposta_assinante = self.client.get(reverse('imagem_galeria', args=[imagem.pk]))
+        resposta_arquivo_assinante = self.client.get(imagem.imagem.url)
         self.assertEqual(resposta_assinante.status_code, 200)
+        self.assertEqual(resposta_arquivo_assinante.status_code, 404)
         resposta_assinante.close()
 
 
@@ -888,3 +1021,46 @@ class EntidadesTests(TestCase):
         )
         with self.assertRaises(ValidationError):
             atributo.full_clean()
+
+
+class PaginaApoioTests(TestCase):
+    def test_pagina_publica_de_apoio_abre_sem_login_e_apresenta_conteudo(self):
+        resposta = self.client.get(reverse('apoie'))
+
+        self.assertEqual(resposta.status_code, 200)
+        self.assertContains(resposta, 'Apoie')
+        self.assertContains(resposta, 'Como tudo')
+        self.assertContains(resposta, 'Eduardo Drago')
+        self.assertContains(resposta, 'Benefícios')
+        self.assertContains(resposta, 'de Apoiador')
+        self.assertContains(resposta, 'Destaque de Apoiador')
+        self.assertContains(resposta, 'Capítulos antecipados')
+        self.assertContains(resposta, 'Conteúdos exclusivos')
+        self.assertContains(resposta, 'EM DESENVOLVIMENTO')
+        for texto in (
+            'O perfil do apoiador receberá um destaque especial, identificando sua participação e apoio à continuidade da Ilha de Morsépe.',
+            'Os apoiadores poderão ter acesso aos novos capítulos antes de sua disponibilização pública.',
+            'Materiais, registros e conteúdos especiais relacionados ao universo de Ilha de Morsépe, disponíveis exclusivamente para assinantes.',
+            'Apoiadores poderão enviar ideias e sugestões para novos personagens, entidades, localidades e acontecimentos. Essas contribuições poderão servir de inspiração para o desenvolvimento do universo, mantendo a coerência da história e a decisão criativa final com o autor.',
+            'Espaços de conversa e discussões especiais para que os apoiadores possam compartilhar teorias, opiniões, ideias e conversar mais diretamente sobre o universo de Ilha de Morsépe.',
+            'Possibilidades de participação em atividades relacionadas à produção da obra, incluindo arte, escrita e desenvolvimento. Essas oportunidades dependerão das necessidades do projeto e serão organizadas conforme a Ilha crescer.',
+            'Experiências especiais e materiais adicionais relacionados ao universo da Ilha, desenvolvidos para ampliar a interação dos apoiadores com a obra.',
+        ):
+            self.assertContains(resposta, texto)
+        self.assertContains(resposta, 'DISPONÍVEL NO FUTURO PRÓXIMO')
+        self.assertContains(
+            resposta,
+            'Após a confirmação da contribuição, os benefícios de Apoiador ficam ativos por 30 dias.',
+        )
+        self.assertContains(resposta, 'Participação na construção da Ilha')
+        self.assertEqual(resposta.content.count(b'class="apoie-plano-toggle"'), 4)
+        self.assertEqual(resposta.content.count(b'aria-expanded="false"'), 6)
+        self.assertContains(resposta, 'O sistema de contribuição estará disponível em breve.')
+        self.assertNotContains(resposta, '<form')
+        self.assertNotContains(resposta, 'QR Code')
+
+    def test_home_inclui_acesso_a_pagina_de_apoio(self):
+        resposta = self.client.get(reverse('home'))
+
+        self.assertEqual(resposta.status_code, 200)
+        self.assertContains(resposta, 'href="/apoie/"')

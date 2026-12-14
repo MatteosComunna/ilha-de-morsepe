@@ -1,0 +1,76 @@
+{% extends "comunidade/base.html" %}
+
+{% block title %}Atividades{% endblock %}
+
+{% block content %}
+<div class="comunidade comunidade-pagina-estatica" id="atividades">
+    <section class="comunidade-pagina-cabecalho">
+        <p class="contas-eyebrow">COMUNIDADE</p>
+        <h1>Atividades</h1>
+        <p>Interações recebidas nas suas publicações e comentários.</p>
+    </section>
+
+    {% if itens %}
+        <div class="comunidade-atividades">
+            {% for item in itens %}
+                {% with perfil=item.autor.perfil_membro %}
+                {% with nome=perfil.nome_publico|default:item.autor.username %}
+                <article class="comunidade-atividade">
+                    <span class="comunidade-atividade-sinal" aria-hidden="true">
+                        {% if item.tipo == 'curtida' %}♥{% elif item.tipo == 'seguimento' %}＋{% else %}↳{% endif %}
+                    </span>
+                    <div>
+                        <p>
+                            <a href="{% url 'comunidade:perfil_publico' item.autor.username %}">
+                                {% include "comunidade/partials/identidade_autor.html" with perfil=perfil nome=nome %}
+                            </a>
+                            {% if item.tipo == 'curtida' %}
+                                curtiu sua publicação.
+                            {% elif item.tipo == 'seguimento' %}
+                                começou a seguir você.
+                            {% elif item.respondeu_a_voce %}
+                                respondeu ao seu comentário.
+                            {% else %}
+                                comentou em uma publicação sua.
+                            {% endif %}
+                        </p>
+                        {% if item.tipo == 'comentario' %}
+                            <blockquote>{{ item.comentario.conteudo|truncatechars:180 }}</blockquote>
+                        {% endif %}
+                        {% if item.publicacao %}
+                            <a class="comunidade-atividade-link"
+                               href="{% url 'comunidade:feed' %}#publicacao-{{ item.publicacao.pk }}">
+                                Ver publicação
+                            </a>
+                        {% else %}
+                            <a class="comunidade-atividade-link"
+                               href="{% url 'comunidade:perfil_publico' item.autor.username %}">
+                                Ver perfil
+                            </a>
+                        {% endif %}
+                        <time datetime="{{ item.criado_em|date:'c' }}">{{ item.criado_em|date:"d/m/Y · H:i" }}</time>
+                    </div>
+                </article>
+                {% endwith %}
+                {% endwith %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="comunidade-vazio">
+            <span class="comunidade-vazio-sinal" aria-hidden="true">—</span>
+            <p>As interações recebidas aparecerão aqui.</p>
+        </div>
+    {% endif %}
+    {% if atividades_page.has_other_pages %}
+        <nav class="comunidade-paginacao" aria-label="Páginas de atividades">
+            {% if atividades_page.url_anterior %}
+                <a href="{{ atividades_page.url_anterior }}">Atividades anteriores</a>
+            {% endif %}
+            <span>Página {{ atividades_page.number }} de {{ atividades_page.paginator.num_pages }}</span>
+            {% if atividades_page.url_proxima %}
+                <a href="{{ atividades_page.url_proxima }}">Mais atividades</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+</div>
+{% endblock %}

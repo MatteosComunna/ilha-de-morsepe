@@ -1,0 +1,92 @@
+{% extends "comunidade/base.html" %}
+
+{% block title %}{% if perfil.is_criador %}Perfil de MattinMors{% else %}Perfil de {{ perfil.nome_publico|default:membro.username }}{% endif %}{% endblock %}
+
+{% block content %}
+<div class="comunidade comunidade-pagina-perfil">
+    <section class="comunidade-perfil-cabecalho{% if perfil.is_criador %} comunidade-perfil-cabecalho--criador{% endif %}">
+        {% if perfil.imagem_capa %}
+            <img class="comunidade-capa"
+                 src="{% url 'comunidade:imagem_perfil' membro.username 'capa' %}"
+                 alt=""
+                 loading="lazy">
+        {% else %}
+            <div class="comunidade-capa comunidade-capa-vazia" aria-hidden="true"></div>
+        {% endif %}
+        <div class="comunidade-perfil-identidade">
+            <div class="comunidade-perfil-avatar">
+                {% if perfil.foto_perfil %}
+                    <img class="comunidade-avatar comunidade-avatar-imagem"
+                         src="{% url 'comunidade:imagem_perfil' membro.username 'foto' %}"
+                         alt="{% if perfil.is_criador %}Foto de perfil de MattinMors{% else %}Foto de perfil de {{ perfil.nome_publico|default:membro.username }}{% endif %}">
+                {% else %}
+                    <span class="comunidade-avatar" aria-hidden="true">{% if perfil.is_criador %}M{% else %}{{ perfil.nome_publico|default:membro.username|first|upper }}{% endif %}</span>
+                {% endif %}
+            </div>
+            <div class="comunidade-perfil-acoes">
+                {% if user.is_authenticated and user.pk == membro.pk %}
+                    <a class="comunidade-botao-secundario" href="{% url 'comunidade:editar_perfil' membro.username %}">Editar perfil</a>
+                {% elif user.is_authenticated %}
+                    <form method="post" action="{% url 'comunidade:alternar_seguimento' membro.username %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        <button class="comunidade-publicar" type="submit">
+                            {% if is_seguindo %}DEIXAR DE SEGUIR{% else %}SEGUIR{% endif %}
+                        </button>
+                    </form>
+                {% else %}
+                    <a class="comunidade-botao-secundario"
+                       href="{% url 'contas:login' %}?next={{ request.get_full_path|urlencode }}">Seguir</a>
+                {% endif %}
+            </div>
+            <h1>{% include "comunidade/partials/identidade_autor.html" with perfil=perfil nome=perfil.nome_publico|default:membro.username %}</h1>
+            <p class="comunidade-perfil-usuario">@{{ membro.username }}</p>
+            {% if perfil.biografia %}
+                <p class="comunidade-perfil-biografia">{{ perfil.biografia|linebreaksbr }}</p>
+            {% endif %}
+            <div class="comunidade-perfil-metadados">
+                <span>Na comunidade desde {{ perfil.criado_em|date:"d/m/Y" }}</span>
+                <span><strong>{{ seguidores }}</strong> seguidor{{ seguidores|pluralize:"es" }}</span>
+                <span><strong>{{ seguindo }}</strong> seguindo</span>
+            </div>
+            {% if favoritos %}
+                <dl class="comunidade-favoritos">
+                    {% for favorito in favoritos %}
+                        <div>
+                            <dt>{{ favorito.rotulo }}</dt>
+                            <dd>{{ favorito.registro.nome }}</dd>
+                        </div>
+                    {% endfor %}
+                </dl>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="comunidade-feed comunidade-perfil-publicacoes" id="publicacoes-perfil" aria-label="Publicações de {{ membro.username }}">
+        <h2>Publicações</h2>
+        {% if publicacoes %}
+            <div class="comunidade-lista">
+                {% for publicacao in publicacoes %}
+                    {% include "comunidade/publicacao_item.html" with publicacao=publicacao %}
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="comunidade-vazio">
+                <span class="comunidade-vazio-sinal" aria-hidden="true">—</span>
+                <p>Esta conta ainda não publicou.</p>
+            </div>
+        {% endif %}
+        {% if publicacoes_page.has_other_pages %}
+            <nav class="comunidade-paginacao" aria-label="Páginas das publicações do perfil">
+                {% if publicacoes_page.url_anterior %}
+                    <a href="{{ publicacoes_page.url_anterior }}">Publicações anteriores</a>
+                {% endif %}
+                <span>Página {{ publicacoes_page.number }} de {{ publicacoes_page.paginator.num_pages }}</span>
+                {% if publicacoes_page.url_proxima %}
+                    <a href="{{ publicacoes_page.url_proxima }}">Próximas publicações</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

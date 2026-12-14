@@ -1,0 +1,83 @@
+{% extends "comunidade/base.html" %}
+
+{% block title %}Publicações{% endblock %}
+
+{% block content %}
+<div class="comunidade" id="timeline">
+    <div class="comunidade-feed-retorno">
+        <a class="comunidade-botao-secundario" href="{% url 'home' %}">VOLTAR AO SITE</a>
+    </div>
+    <nav class="comunidade-abas" aria-label="Timeline">
+        <a href="{% url 'comunidade:feed' %}?aba=para-voce"
+           {% if aba_atual == 'para-voce' %}aria-current="page"{% endif %}>Para você</a>
+        <a href="{% url 'comunidade:feed' %}?aba=seguindo"
+           {% if aba_atual == 'seguindo' %}aria-current="page"{% endif %}>Seguindo</a>
+        <a href="{% url 'comunidade:feed' %}?aba=recentes"
+           {% if aba_atual == 'recentes' %}aria-current="page"{% endif %}>Recentes</a>
+    </nav>
+
+    {% if user.is_authenticated %}
+        <section class="comunidade-compositor" aria-labelledby="publicar-titulo">
+            <h1 id="publicar-titulo">Compartilhe uma publicação</h1>
+            <form method="post" class="comunidade-form">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <div class="comunidade-erros">{{ form.non_field_errors }}</div>
+                {% endif %}
+                <div class="campo-conta{% if form.conteudo.errors %} campo-invalido{% endif %}">
+                    {{ form.conteudo.label_tag }}
+                    {{ form.conteudo }}
+                    {% if form.conteudo.errors %}
+                        <div class="comunidade-erros">{{ form.conteudo.errors }}</div>
+                    {% endif %}
+                </div>
+                <button class="comunidade-publicar" type="submit">PUBLICAR</button>
+            </form>
+        </section>
+    {% else %}
+        <aside class="comunidade-convite">
+            <p>Entre na sua conta para publicar e interagir com a comunidade.</p>
+            <a href="{% url 'contas:login' %}?next={{ request.get_full_path|urlencode }}">ENTRAR</a>
+        </aside>
+    {% endif %}
+
+    {% if precisa_entrar %}
+        <aside class="comunidade-vazio">
+            <span class="comunidade-vazio-sinal" aria-hidden="true">—</span>
+            <p>Entre na sua conta para ver as publicações de quem você segue.</p>
+            <a href="{% url 'contas:login' %}?next={{ request.get_full_path|urlencode }}">ENTRAR</a>
+        </aside>
+    {% elif publicacoes %}
+        <section class="comunidade-feed" aria-label="Publicações da timeline">
+            <div class="comunidade-lista">
+                {% for publicacao in publicacoes %}
+                    {% include "comunidade/publicacao_item.html" with publicacao=publicacao %}
+                {% endfor %}
+            </div>
+        </section>
+    {% else %}
+        <div class="comunidade-vazio">
+            <span class="comunidade-vazio-sinal" aria-hidden="true">—</span>
+            <p>
+                {% if aba_atual == 'seguindo' %}
+                    As contas que você seguir aparecerão nesta timeline.
+                {% else %}
+                    Ainda não há publicações.
+                {% endif %}
+            </p>
+        </div>
+    {% endif %}
+
+    {% if publicacoes_page.has_other_pages %}
+        <nav class="comunidade-paginacao" aria-label="Páginas da timeline">
+            {% if publicacoes_page.url_anterior %}
+                <a href="{{ publicacoes_page.url_anterior }}">Publicações anteriores</a>
+            {% endif %}
+            <span>Página {{ publicacoes_page.number }} de {{ publicacoes_page.paginator.num_pages }}</span>
+            {% if publicacoes_page.url_proxima %}
+                <a href="{{ publicacoes_page.url_proxima }}">Próximas publicações</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+</div>
+{% endblock %}

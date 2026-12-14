@@ -2,6 +2,7 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
+    path('apoie/', views.apoie, name='apoie'),
     path(
         'galeria/<int:pk>/imagem/',
         views.imagem_galeria,

@@ -27,6 +27,7 @@
             <a href="#capitulos">CAPÍTULOS</a>
             <a href="#arquivos">ARQUIVOS</a>
             <a href="#galeria">GALERIA</a>
+            <a href="/comunidade/">COMUNIDADE</a>
             <a href="/contas/">ÁREA DO LEITOR</a>
         </nav>
     </header>
@@ -49,7 +50,10 @@
                 Uma criação de Mattinmors.
             </p>
 
-            <a href="#obra" class="explore">EXPLORAR A OBRA</a>
+            <div class="hero-acoes">
+                <a href="#obra" class="explore">EXPLORAR A OBRA</a>
+                <a href="{% url 'apoie' %}" class="apoie-destaque">APOIE A ILHA</a>
+            </div>
         </section>
 
 <section id="obra" class="obra-section">
@@ -217,6 +221,9 @@
                 <small>CAP&Iacute;TULO {{ capitulo.numero|stringformat:"02d" }}</small>
                 <h3>{{ capitulo.titulo }}</h3>
                 <p>{{ capitulo.resumo }}</p>
+                {% if capitulo.nivel_acesso == "restrito" %}
+                <span class="capitulo-exclusivo">CONTEÚDO EXCLUSIVO PARA ASSINANTES</span>
+                {% endif %}
             </div>
             <span class="capitulo-acessar">LER REGISTRO &rarr;</span>
         </article>
@@ -256,6 +263,9 @@
                 <small>CAP&Iacute;TULO {{ capitulo.numero|stringformat:"02d" }}</small>
                 <h3>{{ capitulo.titulo }}</h3>
                 <p>{{ capitulo.resumo }}</p>
+                {% if capitulo.nivel_acesso == "restrito" %}
+                <span class="capitulo-exclusivo">CONTEÚDO EXCLUSIVO PARA ASSINANTES</span>
+                {% endif %}
             </div>
             <span class="capitulo-acessar">LER REGISTRO &rarr;</span>
         </article>
@@ -724,7 +734,10 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         salvamentoSuspenso = true;
         aguardandoEscolhaRetomada = true;
-        const dadosLeitura = await solicitarDadosLeitura(capitulo.id);
+        const semConteudoRestrito = capitulo.restrito && !capitulo.blocos.length;
+        const dadosLeitura = semConteudoRestrito
+            ? null
+            : await solicitarDadosLeitura(capitulo.id);
         capituloAbertoId = capitulo.id;
         progressoPendente = dadosLeitura && dadosLeitura.progresso_salvo
             ? dadosLeitura.posicao
@@ -739,16 +752,37 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("leitor-barra-progresso").style.width =
             ((indice + 1) / capitulosAtivos.length) * 100 + "%";
         titulo.textContent = capitulo.titulo;
-        areaFavorito.hidden = false;
-        if (botaoFavorito) {
-            atualizarEstadoFavorito(capitulo.favoritado);
-            statusFavorito.textContent = "";
-        } else if (linkFavoritoLogin) {
-            linkFavoritoLogin.href = urlLogin + "?next=" + encodeURIComponent("/?capitulo=" + capitulo.id);
+        areaFavorito.hidden = semConteudoRestrito;
+        if (!semConteudoRestrito) {
+            if (botaoFavorito) {
+                atualizarEstadoFavorito(capitulo.favoritado);
+                statusFavorito.textContent = "";
+            } else if (linkFavoritoLogin) {
+                linkFavoritoLogin.href = urlLogin + "?next=" + encodeURIComponent("/?capitulo=" + capitulo.id);
+            }
         }
 
         texto.replaceChildren();
-        if (capitulo.blocos.length) {
+        if (semConteudoRestrito) {
+            const aviso = document.createElement("div");
+            aviso.className = "capitulo-exclusivo-aviso";
+            const marcador = document.createElement("span");
+            marcador.textContent = "CONTEÚDO EXCLUSIVO PARA ASSINANTES";
+            const tituloAviso = document.createElement("h3");
+            tituloAviso.textContent = "Este capítulo está reservado para assinantes.";
+            const mensagem = document.createElement("p");
+            mensagem.textContent =
+                "O acesso ao conteúdo exclusivo será disponibilizado aos assinantes. " +
+                "Conheça como apoiar a obra e acompanhe as próximas novidades.";
+            const linkApoio = document.createElement("a");
+            linkApoio.href = "{% url 'apoie' %}";
+            linkApoio.textContent = "CONHECER O APOIO À OBRA";
+            aviso.append(marcador, tituloAviso, mensagem, linkApoio);
+            texto.appendChild(aviso);
+            areaFavorito.hidden = true;
+            conviteRetomar.hidden = true;
+            salvamentoSuspenso = true;
+        } else if (capitulo.blocos.length) {
             capitulo.blocos.forEach(bloco => {
                 const elemento = document.createElement(
                     bloco.tipo === "subtitulo" ? "h2" : "p"
@@ -796,9 +830,12 @@ document.addEventListener("DOMContentLoaded", function () {
         ignorarRolagemAte = performance.now() + 100;
         leitorRolou = false;
 
-        const posicaoValida = progressoPendente !== null &&
+        const posicaoValida = !capitulo.restrito && progressoPendente !== null &&
             capitulo.blocos.some(bloco => bloco.id === progressoPendente);
-        if (posicaoValida) {
+        if (semConteudoRestrito) {
+            aguardandoEscolhaRetomada = false;
+            salvamentoSuspenso = true;
+        } else if (posicaoValida) {
             aguardandoEscolhaRetomada = true;
             conviteRetomar.hidden = false;
         } else {

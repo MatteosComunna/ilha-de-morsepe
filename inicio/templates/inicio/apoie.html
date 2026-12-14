@@ -1,0 +1,342 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça a história de Ilha de Morsépe e saiba como apoiar o projeto.">
+    <title>Apoie a Ilha | Ilha de Morsépe</title>
+    <link rel="icon" type="image/png" href="{% static 'ICON-LOGO.png' %}">
+    <link rel="stylesheet" href="{% static 'inicio/apoie.css' %}">
+</head>
+<body class="apoie-page">
+    <header class="apoie-header">
+        <a class="apoie-marca" href="{% url 'home' %}">
+            <span>ILHA DE MORSÉPE</span>
+            <small>APOIO AO PROJETO</small>
+        </a>
+        <button class="apoie-menu-toggle" id="apoie-menu-toggle" type="button" aria-expanded="false" aria-controls="apoie-navigation">
+            EXPLORAR
+        </button>
+        <nav class="apoie-nav" id="apoie-navigation" aria-label="Navegação da página de apoio">
+            <a href="#historia">A ORIGEM</a>
+            <a href="#por-que-apoiar">POR QUE APOIAR</a>
+            <a href="#beneficios">BENEFÍCIOS</a>
+            <a href="#futuro">O FUTURO</a>
+            <a href="#funcionamento">COMO FUNCIONA</a>
+            <a href="#faca-parte">FAÇA PARTE</a>
+            <a href="{% url 'home' %}">VOLTAR AO SITE</a>
+        </nav>
+    </header>
+    <div class="apoie-menu-backdrop" id="apoie-menu-backdrop" hidden></div>
+
+    <main class="apoie-main">
+        <section class="apoie-hero" aria-labelledby="apoie-titulo">
+            <div class="apoie-hero-texto">
+                <p class="apoie-indice">UMA OBRA INDEPENDENTE</p>
+                <h1 id="apoie-titulo">Apoie<br><span>a Ilha.</span></h1>
+                <p class="apoie-hero-intro">
+                    Conheça a história por trás de Ilha de Morsépe e, se desejar,
+                    ajude a manter este projeto em movimento.
+                </p>
+                <a class="apoie-link" href="#historia">CONHEÇA A INICIATIVA <span aria-hidden="true">↓</span></a>
+            </div>
+            <figure class="apoie-hero-arte">
+                <img src="{% static 'inicio/galeria/ilustracao-02.jpg' %}" alt="Marca gráfica de Ilha de Morsépe">
+                <figcaption>ILHA DE MORSÉPE — PROJETO INDEPENDENTE</figcaption>
+            </figure>
+            <span class="apoie-hero-marcador" aria-hidden="true">MORSÉPE / APOIO</span>
+        </section>
+
+        <section class="apoie-secao apoie-historia" id="historia" aria-labelledby="historia-titulo">
+            <div class="apoie-secao-cabecalho">
+                <p class="apoie-indice">01 — ORIGEM</p>
+                <h2 id="historia-titulo">Como tudo<br><span>começou?</span></h2>
+                <p class="apoie-secao-resumo">Uma história que começou com duas pessoas.</p>
+            </div>
+            <div class="apoie-historia-texto">
+                <p>Tudo começou quando eu tinha entre 16 e 17 anos, ainda na época da escola. Eu tinha um amigo, da mesma sala, que também gostava de RPG. Em determinado momento, surgiu uma ideia: "Por que não criarmos uma campanha de RPG?"</p>
+
+                <p>Nosso objetivo era apresentar esse universo a outros amigos e trazer mais pessoas para o mundo do RPG. Foi então que meu amigo, Eduardo Drago, começou a desenvolver uma campanha própria. Assim nasceu a primeira versão de Ilha de Morsépe.</p>
+
+                <p>A campanha chegou a acontecer durante alguns dias, mas acabou sendo interrompida. Eduardo estava com a agenda muito corrida e não conseguia mais dedicar o tempo necessário para continuar mestrando.</p>
+
+                <p>Mesmo assim, eu tinha gostado tanto daquele universo e de sua história que não queria simplesmente deixá-los para trás. Então, cheguei até ele e perguntei:</p>
+
+                <blockquote>"Pô, e se a gente se unisse e desse continuidade a essa lore?"</blockquote>
+
+                <p>Eduardo me explicou que reuniria tudo o que havia criado e que eu poderia utilizar aquele material para desenvolver a história com minhas próprias ideias. Confesso que, no começo, não gostei muito da proposta. Eu queria que continuássemos juntos, pois sempre admirei sua criatividade e acreditava que, unindo nossas ideias, poderíamos construir algo incrível.</p>
+
+                <p>Mas ele estava em outra fase, com pouco tempo disponível. Por isso, decidiu passar a autoria da história para mim. Disse que confiava na minha capacidade, que gostaria de me ver dando vida àquela obra e que, mesmo sem participar diretamente da criação, gostaria de acompanhar minha jornada.</p>
+
+                <p>No fim, aceitei. Mesmo um pouco relutante, decidi continuar.</p>
+
+                <p>E foi aí que começou minha verdadeira obsessão por construir esse universo.</p>
+
+                <p>Cada capítulo que eu desenvolvia e compartilhava recebia comentários positivos. As pessoas gostavam, incentivavam e pediam para que eu continuasse. Até hoje, tenho amigos que me cobram por novos capítulos.</p>
+
+                <p>É verdade que, ao longo do caminho, houve momentos em que precisei parar. Algumas vezes voltei, outras vezes precisei parar novamente. Mas, independentemente das pausas, Morsépe nunca deixou de fazer parte de mim.</p>
+
+                <p>Eu carrego essa obra comigo. Cada pessoa nova que conhece o projeto, demonstra interesse e deseja acompanhar sua continuidade me dá ainda mais motivação para continuar criando.</p>
+
+                <p>É por isso que acredito que construir uma comunidade ao redor de Ilha de Morsépe seria algo tão especial. O apoio financeiro é importante, sim, pois ajuda a manter e desenvolver o projeto. Mas existe algo que vai além disso: saber que existem pessoas interessadas, esperando e torcendo para que essa história continue.</p>
+
+                <p>Pode ser que sejam três pessoas, duas ou até mesmo uma só.</p>
+
+                <p>Enquanto existir alguém que se interesse por esse projeto, Ilha de Morsépe continuará viva.</p>
+
+                <aside class="apoie-nota-origem">
+                    <span class="apoie-nota-indice">NOTA DE ORIGEM</span>
+                    <p>"Uma história que começou com duas pessoas. Ilha de Morsépe nasceu da criatividade de Eduardo Drago e ganhou novos caminhos pelas mãos de Mattinmors. Mesmo que hoje a jornada seja conduzida individualmente, suas origens jamais serão esquecidas."</p>
+                </aside>
+            </div>
+        </section>
+
+        <section class="apoie-secao apoie-por-que" id="por-que-apoiar" aria-labelledby="por-que-titulo">
+            <div class="apoie-secao-cabecalho">
+                <p class="apoie-indice">02 — CONTINUIDADE</p>
+                <h2 id="por-que-titulo">Por que apoiar<br><span>a Ilha?</span></h2>
+            </div>
+            <div class="apoie-texto-coluna">
+                <p>Criar e desenvolver um universo como Ilha de Morsépe exige tempo, dedicação e recursos. Por trás de cada capítulo, personagem, ilustração e registro existe um trabalho que continua mesmo quando ninguém está vendo.</p>
+
+                <p>As contribuições ajudam a manter esse projeto independente em movimento, auxiliando na manutenção do site, na produção de novos conteúdos e no desenvolvimento de tudo aquilo que ainda queremos construir.</p>
+
+                <p>Mais do que ajudar financeiramente, apoiar a Ilha é demonstrar que existe interesse em ver essa história crescer.</p>
+
+                <p>E não se preocupe: acompanhar a história e explorar os conteúdos públicos continuará sendo possível sem contribuir. O apoio é voluntário e representa uma forma de ajudar o projeto a continuar existindo.</p>
+            </div>
+        </section>
+
+        <section class="apoie-secao apoie-beneficios" id="beneficios" aria-labelledby="beneficios-titulo">
+            <div class="apoie-secao-cabecalho">
+                <p class="apoie-indice">03 — APOIADORES</p>
+                <h2 id="beneficios-titulo">Benefícios<br><span>de Apoiador</span></h2>
+            </div>
+            <div class="apoie-beneficios-conteudo">
+                <p class="apoie-beneficios-intro">BENEFÍCIOS PLANEJADOS — EM DESENVOLVIMENTO</p>
+                <div class="apoie-beneficios-lista">
+                    <article class="apoie-beneficio">
+                        <span class="apoie-beneficio-status">EM DESENVOLVIMENTO</span>
+                        <h3>Destaque de Apoiador</h3>
+                        <p>O perfil do apoiador receberá um destaque especial, identificando sua participação e apoio à continuidade da Ilha de Morsépe.</p>
+                    </article>
+                    <article class="apoie-beneficio">
+                        <span class="apoie-beneficio-status">PLANEJADO</span>
+                        <h3>Capítulos antecipados</h3>
+                        <p>Os apoiadores poderão ter acesso aos novos capítulos antes de sua disponibilização pública.</p>
+                    </article>
+                    <article class="apoie-beneficio">
+                        <span class="apoie-beneficio-status">PLANEJADO</span>
+                        <h3>Conteúdos exclusivos</h3>
+                        <p>Materiais, registros e conteúdos especiais relacionados ao universo de Ilha de Morsépe, disponíveis exclusivamente para assinantes.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="apoie-secao apoie-futuro" id="futuro" aria-labelledby="futuro-titulo">
+            <div class="apoie-secao-cabecalho">
+                <p class="apoie-indice">04 — PRÓXIMOS PASSOS</p>
+                <h2 id="futuro-titulo">O futuro<br><span>da Ilha</span></h2>
+                <p class="apoie-secao-resumo">A jornada está apenas começando.</p>
+            </div>
+            <div class="apoie-futuro-conteudo">
+                <p>Apoiando a Ilha de Morsépe, você ajuda a manter e desenvolver esse universo. E, conforme o projeto crescer, novas formas de participação serão introduzidas.</p>
+                <h3>O que estamos planejando:</h3>
+                <div class="apoie-planos">
+                    <article class="apoie-plano">
+                        <button class="apoie-plano-toggle" type="button" aria-expanded="false" aria-controls="apoie-plano-detalhe-1">
+                            <span class="apoie-plano-cabecalho">
+                                <span class="apoie-plano-status">DISPONÍVEL NO FUTURO PRÓXIMO</span>
+                                <span class="apoie-plano-sinal" aria-hidden="true"></span>
+                            </span>
+                            <span class="apoie-plano-titulo">Participação na construção da Ilha</span>
+                            <span class="apoie-plano-resumo">Envio de ideias para personagens, entidades, localidades e acontecimentos.</span>
+                        </button>
+                        <div class="apoie-plano-expansao" id="apoie-plano-detalhe-1" aria-hidden="true" inert>
+                            <div class="apoie-plano-detalhe">
+                                <p>Apoiadores poderão enviar ideias e sugestões para novos personagens, entidades, localidades e acontecimentos. Essas contribuições poderão servir de inspiração para o desenvolvimento do universo, mantendo a coerência da história e a decisão criativa final com o autor.</p>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="apoie-plano">
+                        <button class="apoie-plano-toggle" type="button" aria-expanded="false" aria-controls="apoie-plano-detalhe-2">
+                            <span class="apoie-plano-cabecalho">
+                                <span class="apoie-plano-status">PLANEJADO</span>
+                                <span class="apoie-plano-sinal" aria-hidden="true"></span>
+                            </span>
+                            <span class="apoie-plano-titulo">Discussões especiais e interação com o criador</span>
+                            <span class="apoie-plano-resumo">Discussões especiais e maior interação com o criador.</span>
+                        </button>
+                        <div class="apoie-plano-expansao" id="apoie-plano-detalhe-2" aria-hidden="true" inert>
+                            <div class="apoie-plano-detalhe">
+                                <p>Espaços de conversa e discussões especiais para que os apoiadores possam compartilhar teorias, opiniões, ideias e conversar mais diretamente sobre o universo de Ilha de Morsépe.</p>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="apoie-plano">
+                        <button class="apoie-plano-toggle" type="button" aria-expanded="false" aria-controls="apoie-plano-detalhe-3">
+                            <span class="apoie-plano-cabecalho">
+                                <span class="apoie-plano-status">PLANEJADO</span>
+                                <span class="apoie-plano-sinal" aria-hidden="true"></span>
+                            </span>
+                            <span class="apoie-plano-titulo">Participação na produção</span>
+                            <span class="apoie-plano-resumo">Oportunidades de participar diretamente da produção, em áreas como arte, escrita e desenvolvimento.</span>
+                        </button>
+                        <div class="apoie-plano-expansao" id="apoie-plano-detalhe-3" aria-hidden="true" inert>
+                            <div class="apoie-plano-detalhe">
+                                <p>Possibilidades de participação em atividades relacionadas à produção da obra, incluindo arte, escrita e desenvolvimento. Essas oportunidades dependerão das necessidades do projeto e serão organizadas conforme a Ilha crescer.</p>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="apoie-plano">
+                        <button class="apoie-plano-toggle" type="button" aria-expanded="false" aria-controls="apoie-plano-detalhe-4">
+                            <span class="apoie-plano-cabecalho">
+                                <span class="apoie-plano-status">PLANEJADO</span>
+                                <span class="apoie-plano-sinal" aria-hidden="true"></span>
+                            </span>
+                            <span class="apoie-plano-titulo">Novas experiências e conteúdos exclusivos</span>
+                            <span class="apoie-plano-resumo">Novas experiências e conteúdos exclusivos.</span>
+                        </button>
+                        <div class="apoie-plano-expansao" id="apoie-plano-detalhe-4" aria-hidden="true" inert>
+                            <div class="apoie-plano-detalhe">
+                                <p>Experiências especiais e materiais adicionais relacionados ao universo da Ilha, desenvolvidos para ampliar a interação dos apoiadores com a obra.</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <p class="apoie-futuro-nota">Essas possibilidades fazem parte dos planos para o futuro da Ilha. Sua implementação acontecerá gradualmente, conforme o projeto se desenvolver.</p>
+            </div>
+        </section>
+
+        <section class="apoie-secao apoie-funcionamento" id="funcionamento" aria-labelledby="funcionamento-titulo">
+            <div class="apoie-secao-cabecalho">
+                <p class="apoie-indice">05 — CONTRIBUIÇÃO VOLUNTÁRIA</p>
+                <h2 id="funcionamento-titulo">Como funciona<br><span>o apoio?</span></h2>
+            </div>
+            <div class="apoie-funcionamento-conteudo">
+                <p>O apoio à Ilha de Morsépe é totalmente voluntário. Você não precisa contribuir financeiramente para acompanhar a história ou acessar os conteúdos públicos.</p>
+
+                <p>Entretanto, caso queira se tornar um Apoiador e receber os benefícios correspondentes, existe uma contribuição mínima de R$ 10,00.</p>
+
+                <p>Após a confirmação da contribuição, os benefícios de Apoiador ficam ativos por 30 dias.</p>
+
+                <p>A renovação é manual: ao término desse período, você poderá realizar uma nova contribuição caso queira continuar com os benefícios. Não existem cobranças automáticas ou renovações obrigatórias.</p>
+
+                <p>Os benefícios são liberados somente após a confirmação do pagamento.</p>
+
+                <aside class="apoie-valor">
+                    <p class="apoie-valor-titulo">A partir de R$ 10,00.</p>
+                    <p>"Esse é o mínimo para se tornar um Apoiador. Se desejar contribuir com um valor maior, ficará a seu critério. Cada contribuição é recebida com gratidão, independentemente do valor."</p>
+                </aside>
+
+                <ul class="apoie-regras-valor">
+                    <li>Você escolhe o valor que deseja contribuir, respeitando o mínimo.</li>
+                    <li>Não existem pacotes ou níveis de contribuição.</li>
+                    <li>Todos recebem os mesmos benefícios, independentemente do valor acima do mínimo.</li>
+                    <li>Contribuir com um valor maior é opcional.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="apoie-final" id="faca-parte" aria-labelledby="faca-parte-titulo">
+            <p class="apoie-indice">06 — A INVESTIGAÇÃO CONTINUA</p>
+            <h2 id="faca-parte-titulo">Faça parte<br><span>da história.</span></h2>
+            <div class="apoie-final-texto">
+                <p>Toda grande história começa com alguém disposto a contá-la. Mas ela ganha ainda mais significado quando existem pessoas interessadas em acompanhá-la.</p>
+
+                <p>Ilha de Morsépe ainda tem muito a revelar, muitos caminhos a percorrer e histórias que ainda precisam ser contadas.</p>
+
+                <p>Se você acredita nesse projeto e deseja ajudar a mantê-lo vivo, considere se tornar um Apoiador.</p>
+
+                <p>Cada contribuição ajuda a construir o futuro deste universo.</p>
+
+                <p>A investigação continua. E você pode fazer parte dessa jornada.</p>
+            </div>
+            <button class="apoie-botao" id="apoie-botao" type="button" aria-controls="apoie-aviso" aria-expanded="false">
+                TORNE-SE UM APOIADOR
+            </button>
+            <p class="apoie-minimo">Contribuição mínima de R$ 10,00.</p>
+            <p class="apoie-aviso" id="apoie-aviso" role="status" hidden>O sistema de contribuição estará disponível em breve.</p>
+        </section>
+    </main>
+
+    <footer class="apoie-footer">
+        <a href="{% url 'home' %}">VOLTAR À ILHA DE MORSÉPE</a>
+        <span>APOIO VOLUNTÁRIO — PROJETO INDEPENDENTE</span>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const menuToggle = document.getElementById("apoie-menu-toggle");
+            const navigation = document.getElementById("apoie-navigation");
+            const menuBackdrop = document.getElementById("apoie-menu-backdrop");
+
+            function closeMobileMenu(restoreFocus) {
+                const wasOpen = navigation.classList.contains("is-open");
+                navigation.classList.remove("is-open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuBackdrop.hidden = true;
+                if (wasOpen && restoreFocus) {
+                    menuToggle.focus({ preventScroll: true });
+                }
+            }
+
+            menuToggle.addEventListener("click", function () {
+                if (navigation.classList.contains("is-open")) {
+                    closeMobileMenu(false);
+                    return;
+                }
+
+                menuBackdrop.hidden = false;
+                navigation.classList.add("is-open");
+                menuToggle.setAttribute("aria-expanded", "true");
+                const firstLink = navigation.querySelector("a");
+                if (firstLink) firstLink.focus({ preventScroll: true });
+            });
+
+            navigation.addEventListener("click", function (event) {
+                if (event.target.closest("a")) closeMobileMenu(true);
+            });
+
+            document.addEventListener("click", function (event) {
+                if (!navigation.classList.contains("is-open")) return;
+                if (navigation.contains(event.target) || menuToggle.contains(event.target)) return;
+                closeMobileMenu(false);
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape" && navigation.classList.contains("is-open")) {
+                    event.preventDefault();
+                    closeMobileMenu(true);
+                }
+            });
+
+            window.addEventListener("resize", function () {
+                if (window.innerWidth > 700 && navigation.classList.contains("is-open")) {
+                    closeMobileMenu(false);
+                }
+            });
+
+            document.querySelectorAll(".apoie-plano-toggle").forEach(function (toggle) {
+                const details = document.getElementById(toggle.getAttribute("aria-controls"));
+                const card = toggle.closest(".apoie-plano");
+
+                toggle.addEventListener("click", function () {
+                    const expanded = toggle.getAttribute("aria-expanded") === "true";
+                    toggle.setAttribute("aria-expanded", String(!expanded));
+                    details.setAttribute("aria-hidden", String(expanded));
+                    details.toggleAttribute("inert", expanded);
+                    card.classList.toggle("is-expanded", !expanded);
+                });
+            });
+
+            document.getElementById("apoie-botao").addEventListener("click", function () {
+                document.getElementById("apoie-aviso").hidden = false;
+                this.setAttribute("aria-expanded", "true");
+            });
+        });
+    </script>
+</body>
+</html>

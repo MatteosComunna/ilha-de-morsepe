@@ -1,0 +1,56 @@
+{% with perfil=comentario.autor.perfil_membro %}
+{% with nome=perfil.nome_publico|default:comentario.autor.username %}
+<li class="comunidade-comentario{% if perfil.is_criador %} comunidade-comentario--criador{% endif %}">
+    <div class="comunidade-comentario-cabecalho">
+        <a href="{% url 'comunidade:perfil_publico' comentario.autor.username %}">
+            {% include "comunidade/partials/identidade_autor.html" with perfil=perfil nome=nome %}
+        </a>
+        <span>@{{ comentario.autor.username }}</span>
+        <time datetime="{{ comentario.criado_em|date:'c' }}">{{ comentario.criado_em|date:"d/m/Y · H:i" }}</time>
+    </div>
+    {% if comentario.resposta_externa %}
+        <p class="comunidade-comentario-resposta-contexto">
+            Em resposta a
+            <a href="#comentario-{{ comentario.resposta_a_id }}">
+                @{{ comentario.resposta_a.autor.username }}
+            </a>
+        </p>
+    {% endif %}
+    <div class="comunidade-comentario-conteudo">{{ comentario.conteudo|linebreaksbr }}</div>
+    <div class="comunidade-comentario-acoes">
+        {% if user.is_authenticated %}
+            <details class="comunidade-responder">
+                <summary>Responder</summary>
+                <form method="post" action="{% url 'comunidade:adicionar_comentario' publicacao.pk %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}#comentario-{{ comentario.pk }}">
+                    <input type="hidden" name="resposta_a" value="{{ comentario.pk }}">
+                    <input type="hidden" name="chave_envio" value="{{ comentario.chave_resposta }}">
+                    <label class="sr-only" for="resposta-{{ comentario.pk }}">Escreva uma resposta</label>
+                    <textarea id="resposta-{{ comentario.pk }}" name="conteudo" maxlength="2000" rows="2" required></textarea>
+                    <button type="submit">RESPONDER</button>
+                </form>
+            </details>
+        {% else %}
+            <a href="{% url 'contas:login' %}?next={{ request.get_full_path|urlencode }}">Entre para responder</a>
+        {% endif %}
+        {% if user.is_authenticated and user.pk == comentario.autor_id %}
+            <form method="post"
+                  action="{% url 'comunidade:excluir_comentario' comentario.pk %}"
+                  onsubmit="return confirm('Excluir este comentário?');">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}#comentarios-{{ publicacao.pk }}">
+                <button type="submit">Excluir</button>
+            </form>
+        {% endif %}
+    </div>
+    {% if comentario.respostas_visiveis %}
+        <ol class="comunidade-comentarios-lista comunidade-respostas">
+            {% for resposta in comentario.respostas_visiveis %}
+                {% include "comunidade/comentario_item.html" with comentario=resposta publicacao=publicacao %}
+            {% endfor %}
+        </ol>
+    {% endif %}
+</li>
+{% endwith %}
+{% endwith %}

@@ -213,6 +213,18 @@ body.contas-page {
 .contas-alternativa a { color: #d18a8e; }
 
 .perfil-cabecalho { margin-bottom: 30px; }
+.perfil-identificacao { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+.distintivo-apoiador {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 10px;
+    border: 1px solid #8c7446;
+    background: linear-gradient(135deg, #211c12, #14120e);
+    color: #c6ad79;
+    font: 500 9px/1.2 Cinzel, Georgia, "Times New Roman", serif;
+    letter-spacing: 1.6px;
+    white-space: nowrap;
+}
 .perfil-grade { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
 .perfil-leituras { display: grid; gap: 20px; }
 .dados-conta { display: grid; gap: 13px; margin: 0 0 30px; }

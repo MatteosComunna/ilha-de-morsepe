@@ -1,8 +1,7 @@
-"""Temporary public-release controls for chapter content."""
+"""Public-release controls for chapter content."""
 
 
-# Chapter source and database content stay intact while this release is audited.
-TEMPORARILY_WITHHELD_CHAPTERS = {('literatura', 8)}
+TEMPORARILY_WITHHELD_CHAPTERS = set()
 
 
 def is_temporarily_withheld_chapter(capitulo):

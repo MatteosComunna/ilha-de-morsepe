@@ -1,0 +1,112 @@
+{% with perfil=publicacao.autor.perfil_membro %}
+{% with nome=perfil.nome_publico|default:publicacao.autor.username %}
+<article class="comunidade-publicacao{% if perfil.is_criador %} comunidade-publicacao--criador{% endif %}"
+         id="publicacao-{{ publicacao.pk }}">
+    <header class="comunidade-publicacao-autor">
+        <a class="comunidade-avatar-link"
+           href="{% url 'comunidade:perfil_publico' publicacao.autor.username %}"
+           aria-label="{% if perfil.is_criador %}Ver perfil de MattinMors{% else %}Ver perfil de {{ nome }}{% endif %}">
+            {% if perfil.foto_perfil %}
+                <img class="comunidade-avatar comunidade-avatar-imagem"
+                     src="{% url 'comunidade:imagem_perfil' publicacao.autor.username 'foto' %}"
+                     alt="{% if perfil.is_criador %}Foto de perfil de MattinMors{% else %}Foto de perfil de {{ nome }}{% endif %}"
+                     loading="lazy">
+            {% else %}
+                <span class="comunidade-avatar" aria-hidden="true">{% if perfil.is_criador %}M{% else %}{{ nome|first|upper }}{% endif %}</span>
+            {% endif %}
+        </a>
+        <div class="comunidade-autor-dados">
+            <a class="{% if perfil.is_criador %}comunidade-autor-criador{% endif %}"
+               href="{% url 'comunidade:perfil_publico' publicacao.autor.username %}">
+                {% include "comunidade/partials/identidade_autor.html" with perfil=perfil nome=nome %}
+            </a>
+            <span>@{{ publicacao.autor.username }}</span>
+        </div>
+        <time datetime="{{ publicacao.criado_em|date:'c' }}">{{ publicacao.criado_em|date:"d/m/Y · H:i" }}</time>
+        {% if user.is_authenticated and user.pk == publicacao.autor_id %}
+            <form method="post"
+                  action="{% url 'comunidade:excluir_publicacao' publicacao.pk %}"
+                  class="comunidade-excluir-form"
+                  onsubmit="return confirm('Excluir esta publicação?');">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <button type="submit" aria-label="Excluir publicação">Excluir</button>
+            </form>
+        {% endif %}
+    </header>
+
+    <div class="comunidade-publicacao-conteudo">{{ publicacao.conteudo|linebreaksbr }}</div>
+
+    <div class="comunidade-acoes-publicacao">
+        {% if user.is_authenticated %}
+            <form method="post" action="{% url 'comunidade:alternar_curtida' publicacao.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <button class="comunidade-curtir{% if publicacao.usuario_curtiu %} is-liked{% endif %}"
+                        type="submit"
+                        aria-pressed="{{ publicacao.usuario_curtiu|yesno:'true,false' }}">
+                    <span aria-hidden="true">{% if publicacao.usuario_curtiu %}♥{% else %}♡{% endif %}</span>
+                    Curtir <span class="comunidade-contagem">{{ publicacao.quantidade_curtidas }}</span>
+                </button>
+            </form>
+        {% else %}
+            <a class="comunidade-curtir"
+               href="{% url 'contas:login' %}?next={{ request.get_full_path|urlencode }}"
+               aria-label="Entre para curtir esta publicação">
+                <span aria-hidden="true">♡</span>
+                Curtir <span class="comunidade-contagem">{{ publicacao.quantidade_curtidas }}</span>
+            </a>
+        {% endif %}
+        <span class="comunidade-contagem-comentarios">
+            {{ publicacao.quantidade_comentarios }} comentário{{ publicacao.quantidade_comentarios|pluralize:"s" }}
+        </span>
+    </div>
+
+    <section class="comunidade-comentarios" id="comentarios-{{ publicacao.pk }}" aria-label="Comentários">
+        {% if publicacao.comentarios_visiveis %}
+            <ol class="comunidade-comentarios-lista">
+                {% for comentario in publicacao.comentarios_visiveis %}
+                    {% include "comunidade/comentario_item.html" with comentario=comentario publicacao=publicacao %}
+                {% endfor %}
+            </ol>
+        {% else %}
+            <p class="comunidade-sem-comentarios">Ainda não há comentários.</p>
+        {% endif %}
+
+        {% if user.is_authenticated %}
+            <form method="post"
+                  action="{% url 'comunidade:adicionar_comentario' publicacao.pk %}"
+                  class="comunidade-comentario-form">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}#comentarios-{{ publicacao.pk }}">
+                <input type="hidden" name="chave_envio" value="{{ publicacao.chave_novo_comentario }}">
+                <label class="sr-only" for="comentario-{{ publicacao.pk }}">Escreva um comentário</label>
+                <textarea id="comentario-{{ publicacao.pk }}"
+                          name="conteudo"
+                          maxlength="2000"
+                          rows="2"
+                          placeholder="Escreva um comentário..."
+                          required></textarea>
+                <button type="submit">COMENTAR</button>
+            </form>
+        {% else %}
+            <a class="comunidade-login-interacao"
+               href="{% url 'contas:login' %}?next={{ request.get_full_path|urlencode }}">Entre para comentar</a>
+        {% endif %}
+
+        {% if publicacao.comentarios_page.has_other_pages %}
+            <nav class="comunidade-paginacao comunidade-paginacao-comentarios"
+                 aria-label="Páginas de comentários da publicação">
+                {% if publicacao.comentarios_anterior_url %}
+                    <a href="{{ publicacao.comentarios_anterior_url }}">Comentários anteriores</a>
+                {% endif %}
+                <span>Página {{ publicacao.comentarios_page.number }} de {{ publicacao.comentarios_page.paginator.num_pages }}</span>
+                {% if publicacao.comentarios_proxima_url %}
+                    <a href="{{ publicacao.comentarios_proxima_url }}">Mais comentários</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    </section>
+</article>
+{% endwith %}
+{% endwith %}

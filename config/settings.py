@@ -90,6 +90,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'inicio',
     'contas.apps.ContasConfig',
+    'comunidade.apps.ComunidadeConfig',
 ]
 
 MIDDLEWARE = [

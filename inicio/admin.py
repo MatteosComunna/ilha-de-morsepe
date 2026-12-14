@@ -1,3 +1,4 @@
+from django import forms
 from django.contrib import admin
 
 from .models import (
@@ -11,6 +12,24 @@ from .models import (
     ImagemGaleria,
     RegistroUniverso,
 )
+
+
+class ImagemGaleriaAdminForm(forms.ModelForm):
+    class Meta:
+        model = ImagemGaleria
+        fields = '__all__'
+
+    def clean(self):
+        cleaned_data = super().clean()
+        if (
+            cleaned_data.get('nivel_acesso') == ImagemGaleria.NivelAcesso.RESTRITO
+            and cleaned_data.get('imagem_estatica')
+        ):
+            self.add_error(
+                'imagem_estatica',
+                'Imagens restritas devem usar o campo Imagem, servido com autorização.',
+            )
+        return cleaned_data
 
 
 @admin.register(CategoriaUniverso)
@@ -141,6 +160,7 @@ class CategoriaGaleriaAdmin(admin.ModelAdmin):
 
 @admin.register(ImagemGaleria)
 class ImagemGaleriaAdmin(admin.ModelAdmin):
+    form = ImagemGaleriaAdminForm
     list_display = ('titulo', 'categoria', 'identificacao', 'nivel_acesso', 'publicado', 'ordem')
     list_display_links = ('titulo',)
     list_editable = ('publicado', 'ordem')

@@ -16,7 +16,13 @@ from inicio.publication import (
 )
 
 from .forms import CadastroForm, PerfilMembroForm
-from .models import Favorito, HistoricoLeitura, PerfilMembro, ProgressoLeitura
+from .models import (
+    Favorito,
+    HistoricoLeitura,
+    PerfilMembro,
+    PeriodoBeneficio,
+    ProgressoLeitura,
+)
 
 
 class MembroLoginView(LoginView):
@@ -61,6 +67,9 @@ def perfil(request):
     else:
         form = PerfilMembroForm(instance=perfil_membro)
 
+    apoiador_ativo = PeriodoBeneficio.objects.ativos_em().filter(
+        usuario=request.user,
+    ).exists()
     historico = (
         exclude_withheld_chapters(
             HistoricoLeitura.objects.filter(usuario=request.user),
@@ -96,6 +105,7 @@ def perfil(request):
     return render(request, 'contas/perfil.html', {
         'form': form,
         'membro': request.user,
+        'apoiador_ativo': apoiador_ativo,
         'historico': historico,
         'progressos': progressos,
         'favoritos': favoritos,

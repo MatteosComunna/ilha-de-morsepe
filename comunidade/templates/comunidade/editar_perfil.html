@@ -1,0 +1,29 @@
+{% extends "comunidade/base.html" %}
+
+{% block title %}Editar perfil{% endblock %}
+
+{% block content %}
+<div class="comunidade comunidade-pagina-estatica">
+    <section class="comunidade-pagina-cabecalho">
+        <p class="contas-eyebrow">SUA CONTA</p>
+        <h1>Editar perfil</h1>
+        <p>Personalize como você aparece na comunidade.</p>
+    </section>
+
+    <form method="post" enctype="multipart/form-data" class="comunidade-form comunidade-form-perfil">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="campo-conta{% if field.errors %} campo-invalido{% endif %}">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.help_text %}<small class="comunidade-ajuda">{{ field.help_text }}</small>{% endif %}
+                {% if field.errors %}<div class="comunidade-erros">{{ field.errors }}</div>{% endif %}
+            </div>
+        {% endfor %}
+        <div class="comunidade-acoes-formulario">
+            <a class="comunidade-botao-secundario" href="{% url 'comunidade:perfil_publico' membro.username %}">Cancelar</a>
+            <button class="comunidade-publicar" type="submit">SALVAR PERFIL</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

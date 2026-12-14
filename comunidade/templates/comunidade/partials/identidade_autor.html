@@ -1,0 +1,13 @@
+{% if perfil.is_criador %}
+    <span class="comunidade-identidade-criador">
+        <span class="comunidade-identidade-nome">MattinMors</span>
+        <svg class="comunidade-coroa-criador" viewBox="0 0 18 14" aria-hidden="true" focusable="false">
+            <path d="M2 4.5 5.5 7 9 2.5 12.5 7 16 4.5 14.5 12h-11z"/>
+            <path d="M4 13h10"/>
+        </svg>
+        <span class="comunidade-selo comunidade-selo-criador">Criador da obra</span>
+        <span class="comunidade-selo comunidade-selo-autor">Autor</span>
+    </span>
+{% else %}
+    {{ nome }}
+{% endif %}
